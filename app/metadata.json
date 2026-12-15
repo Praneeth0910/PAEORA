@@ -1,0 +1,6 @@
+{
+  "name": "PAEORA — Architecture & UI/UX Blueprint",
+  "description": "Complete Android architecture, 30-screen UX blueprint, 6-module clinical workflows, 34-entity database specification, and safety framework for PAEORA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
