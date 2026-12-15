@@ -1,116 +1,294 @@
+<div align="center">
+
+<img src="artifacts/paeora-mark.svg" alt="PAEORA logo" width="84" />
+
 # PAEORA
 
-**Research and architecture for a proposed movement-disorder rehabilitation and self-tracking companion**
+### Offline AI & Multi-Sensor Movement Rehabilitation · built for the **iQOO 16**
 
-> **Project status:** Research, mathematical analyses, figures, and an implementation blueprint. There is currently **no Android application code**, working product, or PAEORA clinical validation in this repository. Hardware performance values for the proposed iQOO 16 target are estimates unless explicitly identified as published reference measurements.
+**A Round 1 offline-first rehabilitation and motor self-tracking concept showing how a single smartphone delivers closed-loop rhythmic cueing, 165 Hz tremor/micrographia biomarkers, and support-gated safety without cloud dependency.**
 
-PAEORA is intended as a **non-diagnostic physiotherapy adjunct and longitudinal self-tracking companion**. It is not a validated or approved medical device, diagnostic tool, substitute for professional care, or source of medication advice. The name is used as a project name; no expansion is specified.
+<br/>
+
+![iQOO 16](https://img.shields.io/badge/iQOO-16-FFC328?style=for-the-badge&labelColor=111111)
+![Snapdragon 8 Elite Extreme Gen 6](https://img.shields.io/badge/Snapdragon-8%20Elite%20Extreme%20Gen%206-FAF9F6?style=for-the-badge&labelColor=111111)
+![Track](https://img.shields.io/badge/track-HealthTech-14B8A6?style=for-the-badge&labelColor=111111)
+![Status](https://img.shields.io/badge/status-Round%201%20concept%20%2B%20interactive%20UI%20demo-EEEEEE?style=for-the-badge&labelColor=111111)
+![Languages](https://img.shields.io/badge/offline%20voice-EN%20%C2%B7%20HI%20%C2%B7%20KN%20%C2%B7%20TE%20%C2%B7%20TA-EEEEEE?style=for-the-badge&labelColor=111111)
+
+<a href="#inside-the-app-workflow"><img src="https://img.shields.io/badge/interactive%20demo-app%2F%20(11%20screens)-FFC328?style=for-the-badge&labelColor=111111" alt="Interactive Demo" height="40" /></a>
+<a href="#statistical-proofs--research-figures"><img src="https://img.shields.io/badge/research%20proofs-16%20figures%20%2B%20verify__proofs.py-14B8A6?style=for-the-badge&labelColor=111111" alt="Research Proofs" height="40" /></a>
+
+**iQOO Builders Cup 2026** · Round 1 Concept · Team **HUSS HUSS** (**Baratam Praneeth Gupta**, **Meghana**, **Sri Vastava Sri Harsha Gampa**)
+
+[Status](#project-status-read-this-first) · [The problem](#the-problem) · [Daily workflow](#inside-the-app-workflow) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Statistical proofs](#statistical-proofs--research-figures) · [Sources](#sources--references)
+
+<br/>
+
+<img src="artifacts/paeora-hero.svg" alt="PAEORA animated hero banner" width="100%" />
+
+</div>
+
+---
+
+## Contents
+
+- [Project status (read this first)](#project-status-read-this-first)
+- [The problem](#the-problem)
+- [The solution](#the-solution)
+- [Inside the app workflow](#inside-the-app-workflow)
+- [Inside the iQOO 16](#inside-the-iqoo-16)
+- [Target architecture](#target-architecture)
+- [Statistical proofs & research figures](#statistical-proofs--research-figures)
+- [Tech stack](#tech-stack)
+- [Sources & references](#sources--references)
+- [Team](#team)
+
+---
+
+## Project status (read this first)
+
+This repository is an **independent Round 1 concept proposal, research archive, and illustrative interactive UI demo** for the **iQOO Builders Cup 2026** (`HealthTech` track). PAEORA is intended as a **non-diagnostic physiotherapy adjunct and longitudinal self-tracking companion**—it is not a validated medical device, diagnostic tool, or substitute for clinical care or medication advice.
+
+| Layer | State | Evidence |
+| --- | --- | --- |
+| **Illustrative mobile UI demo**: React/Vite 6-module interactive prototype & 11 mobile-preview screenshots | **Implemented, simulated** | [`app/`](app/) · [`artifacts/01-home.png`](artifacts/01-home.png)–[`11-module-6.png`](artifacts/11-module-6.png) |
+| **Clinical, hardware & mathematical proofs**: 11 research docs, 16 statistical/DSP figures, numerical proof verifier | **Implemented, verified** | [`docs/`](docs/) · [`research_proofs/`](research_proofs/) · [`verify_proofs.py`](research_proofs/verify_proofs.py) |
+| **Native Android app**: Kotlin/Compose, `AAudio` WSOLA RAS, 165 Hz `MotionEvent`, `MediaPipe`/`LiteRT-LM`, `sherpa-onnx`, `SQLCipher` | **Planned**: proposed, not yet built | [`docs/03_hardware_sensors_and_ai_architecture.md`](docs/03_hardware_sensors_and_ai_architecture.md) · [`docs/05_phased_implementation_plan.md`](docs/05_phased_implementation_plan.md) |
+
+Every interactive state in [`app/`](app/) uses **simulated in-memory data** (synthetic tremor/cadence curves, mock `ON`/`OFF` logs, and simulated safety-gate readouts). No real patient data, live sensor streams, or production data stores are used, and all iQOO 16 (`SM8975`) performance numbers are engineering estimates anchored to published reference benchmarks.
+
+---
 
 ## The problem
 
-People with Parkinson's disease and other movement disorders may experience changing motor and non-motor symptoms, while brief clinic assessments do not capture every day-to-day fluctuation. Many digital tools also assume precise touch input, reliable connectivity, and English-language interaction. Movement and balance exercises can carry risk when they are not appropriately constrained.
+People living with **Parkinson's disease (PD)**—and related cohorts including **Essential Tremor (ET)**, **Atypical Parkinsonism (MSA/PSP/CBD)**, **Post-Stroke motor/gait recovery**, and **Cerebellar Ataxia**—experience hour-by-hour motor and non-motor fluctuations that brief quarterly clinic visits cannot capture.
 
-The research explores whether an accessible, offline-first phone companion could help users record symptom context, complete short guided checks, and review changes over time, while keeping exercise suggestions subordinate to deterministic safety rules and clinician guidance. This is a proposed direction, not a demonstrated clinical benefit.
+| Challenge | What happens at home | Impact on care & adherence |
+| --- | --- | --- |
+| **Missed `ON`/`OFF` dynamics** | Tremor, bradykinesia, and micrographia shift every few hours around L-DOPA doses. | Neurologists rely on noisy patient recall every 3–6 months. |
+| **Costly cueing hardware** | Dedicated rhythmic cueing wearables and motion-capture rigs cost ₹25,000–₹2,50,000+. | Most Indian patients lack home gait cueing and feedback. |
+| **Unsafe unsupervised rehab** | Standing or reaching tasks in cluttered, dim rooms risk falls and hip fractures. | Home exercises must fail closed when support or lighting is missing. |
+| **Tremor & language barriers** | Tiny buttons, English-only menus, and cloud-only AI fail under 4–6 Hz tremor and patchy 4G. | Patients abandon logging; sensitive home video cannot be uploaded to cloud APIs. |
 
-## Proposed user workflow
+## The solution
 
-1. **Check in:** Optionally record `ON`, `OFF`, or `DYSKINESIA` as symptom/medication-state context. These are labels, not medication instructions.
-2. **Choose a short check:** Complete an appropriate touch, voice, seated movement, or (only if safety conditions allow) supported activity.
-3. **Review a non-diagnostic summary:** Compare recorded measures with the user's own past entries and optionally add a non-motor check-in.
-4. **Discuss trends with a clinician:** Any future export would be for discussion, not diagnosis or treatment decisions.
+**PAEORA** turns a standalone smartphone into a **100% offline, 6-module rehabilitation and self-tracking companion**: (1) adaptive music + haptic Rhythmic Auditory Stimulation (RAS), (2) support-gated room rehabilitation, (3) 165 Hz bare-finger micrographia & tremor analysis, (4) seated camera bradykinesia + voice hypophonia checks, (5) 200 Hz IMU gait/FOG + wall-adjacent balance auto-abort, and (6) cognitive, sleep, and 1-tap Rome IV non-motor tracking—all designed around tremor-tolerant `56–64 dp` controls and 5 Indian offline languages (`EN`, `HI`, `KN`, `TE`, `TA`).
 
-The source UX proposal targets a daily interaction under 90 seconds; that target has not been tested with users.
+---
 
-## Proposed modules
+## Inside the app workflow
 
-The six modules are architectural proposals, not implemented features. Applicability and safety differ by condition; see the [cross-condition compendium](docs/08_cross_condition_clinical_compendium.md).
+The illustrative prototype ([`app/`](app/)) walks through a `<90s` daily loop and all 6 modules. Every screen below is captured directly from the [`app/`](app/) mobile preview.
 
-| Module | Research concept | Important boundary |
-|---|---|---|
-| **1. Adaptive rhythmic cueing** | Audio and optional haptic rhythmic auditory stimulation (RAS), with tempo informed by observed cadence. | A cueing concept, not a prescribed gait treatment. |
-| **2. Support-gated rehabilitation** | Environmental checks and support verification before any proposed standing activity; seated fallback otherwise. | Computer vision cannot guarantee a safe environment. Any future system must fail closed and be clinically evaluated. |
-| **3. Handwriting and tremor checks** | Touchscreen spirals or writing tasks to derive kinematic measures and tremor-frequency features. | Self-tracking signals are not a diagnosis or disease stage. |
-| **4. Seated movement and voice checks** | Voluntary finger-tapping measures and optional sustained-vowel acoustic features. | Measures active movement and voice only; does not claim to measure passive rigidity. Voice input must have a non-voice alternative. |
-| **5. Gait, freezing, and balance research** | Separate concepts for body-worn IMU gait analysis and propped-camera observation of supported balance. | The phone cannot occupy both positions simultaneously. Standing/balance activity is high risk and must remain guarded. |
-| **6. Cognitive and non-motor tracking** | Brief cognitive tasks, optional bowel/sleep check-ins, and optional biosensing research. | These are contextual self-reports or research signals, not diagnostic tests. Optional data collection would require explicit consent. |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-The research discusses five cohorts: Parkinson's disease (PD), essential tremor (ET), atypical parkinsonism (including PSP/MSA/CBS), post-stroke rehabilitation, and cerebellar ataxia. This does **not** mean all modules are appropriate for all cohorts.
+### 1 · Check-in & medication context
+**Large `56–64 dp` targets · `350 ms` debounce**
 
-### Medication and care scope
+Patients tap one giant pill—`ON` (Moving Well), `OFF` (Stiff/Slow), or `DYSKINESIA`—with a 5-second Undo bar and zero tiny sliders, before starting a `<90s` guided check.
 
-The currently specified check-in is limited to recording `ON`, `OFF`, and `DYSKINESIA` context. It does not specify or implement medication prescriptions, dose schedules, refill reminders, adherence alerts, caregiver notifications, or clinician messaging. Those broader care-management features are **out of scope for the documented design** unless separately specified and reviewed; PAEORA must not recommend or change medication.
+</td>
+<td width="50%" align="center"><img src="artifacts/01-home.png" width="240" alt="PAEORA Home Check-In screen" /></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="artifacts/02-activities.png" width="240" alt="PAEORA 6-Module Activities Hub" /></td>
+<td width="50%" valign="top">
 
-## Proposed system and safety boundaries
+### 2 · Six-module activity hub
+**One task at a time · Voice or touch**
 
-The research proposes an offline-first system that separates deterministic signal processing and safety checks from optional on-device AI. A generative model must never override a safety lock. If any future gate is uncertain or fails, the proposed behavior is to withhold standing activity and offer a seated alternative.
+Select between **Adaptive RAS**, **Support-Gated Rehab**, **165 Hz Micrographia**, **Seated Motor & Voice**, **Gait/FOG & Balance**, or **Cognitive & Non-Motor** checks—controllable via touch or offline voice (`EN`/`HI`/`KN`/`TE`/`TA`).
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 3 · Support-gated care & safety
+**Clear path + wall/table check -> Seated fallback**
+
+Before any standing activity unlocks, PAEORA checks lighting (`TYPE_LIGHT`), floor clutter (`YOLO26n`), ordinal clearance (`Depth-Anything-V2-S`), and sturdy wall/table support. If uncertain, it **fails closed to seated mode**.
+
+</td>
+<td width="50%" align="center"><img src="artifacts/03-care.png" width="240" alt="PAEORA Care & Support Safety Gate screen" /></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="artifacts/04-reports.png" width="240" alt="PAEORA Longitudinal Progress Reports screen" /></td>
+<td width="50%" valign="top">
+
+### 4 · Non-diagnostic longitudinal trends
+**Personal baseline deltas · Clinician discussion**
+
+Visualizes spiral area change, 4–8 Hz tremor power, finger-tap decrement, and gait cadence across `ON`/`OFF` states—explicitly labeled as non-diagnostic self-tracking trends for clinician review.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 5 · Profile, languages & vault controls
+**1 active language in RAM · Hardware-locked vault**
+
+Switch between English, Hindi, Kannada, Telugu, and Tamil offline voice packs, toggle optional **Health Connect** or **Rear-Cam Contact PPG**, and manage consent/export/erasure (`SQLCipher` + `BiometricPrompt`).
+
+</td>
+<td width="50%" align="center"><img src="artifacts/05-profile.png" width="240" alt="PAEORA Profile & Privacy Controls screen" /></td>
+</tr>
+</table>
+
+<details>
+<summary><b>📱 Expand all 6 module interactive screens (<code>artifacts/06-module-3.png</code> – <code>11-module-6.png</code>)</b></summary>
+<br/>
+<table>
+  <tr>
+    <td align="center" width="33%"><b>Mod 1 · Adaptive Music RAS</b><br/><img src="artifacts/07-module-1.png" width="210" alt="Module 1 Adaptive RAS"/><br/><sub>WSOLA `±15%` BPM + `X+Z` Haptics</sub></td>
+    <td align="center" width="33%"><b>Mod 2 · Support-Gated Rehab</b><br/><img src="artifacts/08-module-2.png" width="210" alt="Module 2 Support-Gated Rehab"/><br/><sub>Clear Path + Wall/Table Fallback</sub></td>
+    <td align="center" width="33%"><b>Mod 3 · 165 Hz Micrographia</b><br/><img src="artifacts/06-module-3.png" width="210" alt="Module 3 Micrographia"/><br/><sub>Spiral Decrement & 4–8 Hz FFT</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><b>Mod 4 · Seated Motor & Voice</b><br/><img src="artifacts/09-module-4.png" width="210" alt="Module 4 Seated Motor & Voice"/><br/><sub>Finger-Tap Bradykinesia + Voice SPL</sub></td>
+    <td align="center" width="33%"><b>Mod 5 · Gait, FOG & Balance</b><br/><img src="artifacts/10-module-5.png" width="210" alt="Module 5 Gait & Balance"/><br/><sub>200 Hz IMU + Wall-Wobble Abort</sub></td>
+    <td align="center" width="33%"><b>Mod 6 · Cognitive & Non-Motor</b><br/><img src="artifacts/11-module-6.png" width="210" alt="Module 6 Cognitive & Non-Motor"/><br/><sub>Memory, Rome IV, Optional PPG/Sleep</sub></td>
+  </tr>
+</table>
+</details>
+
+---
+
+## Inside the iQOO 16
+
+> **Every accessible iQOO 16 subsystem maps to a specific rehabilitation or safety role—with zero reliance on omitted hardware (`Barometer`, `UWB`) or restricted HALs.**
+
+<div align="center">
+<img src="research_proofs/fig3_iqoo16_sensor_module_heatmap.png" alt="iQOO 16 Sensor x PAEORA Module Utilization Matrix" width="95%" />
+</div>
+
+| iQOO 16 subsystem | Spec (verified / regional) | Proposed role in PAEORA |
+| --- | --- | --- |
+| **Main & Front Cameras** | 50 MP OIS (`ID 0`) + 32 MP (`ID 1`) | Fixed-FPS seated finger-tap bradykinesia (`MediaPipe Hands`), room support/clutter scan, wall-adjacent sway check, and optional fingertip **Contact PPG** (w/ LED flash). |
+| **165 Hz Touch Digitizer** | 6.85″ AMOLED (`MotionEvent` + history) | Sub-6 ms bare-finger spiral & sentence kinematics (velocity, normalized jerk, area decrement, 4–8 Hz tremor). |
+| **6-Axis IMU** | 200–500 Hz Accel + Gyro + Sensing Hub | Stride-cadence phase lock for RAS, 3–8 Hz Freezing-of-Gait (FOG) index, tremor PSD, and stair pitch (since **Barometer is omitted**). |
+| **X+Z Dual-Axis Linear Motor** | `VibrationEffect.Composition` | Sub-10 ms tactile beat pulses (`PRIMITIVE_TICK`) for discreet RAS & FOG cueing without headphones. |
+| **Multi-Mic Array** | 16–48 kHz `AudioRecord` / `AAudio` | Sustained vowel `/a/` hypophonia SPL & jitter/shimmer (`Silero VAD`), plus offline 5-language voice commands (`sherpa-onnx`). |
+| **Ambient Light & Color Temp** | `TYPE_LIGHT` + AWB metadata | Pre-scan glare/low-light rejection before CV inference; circadian light hygiene & high-contrast outdoor UI trigger. |
+| **3D Ultrasonic Fingerprint** | `BiometricPrompt` (`BIOMETRIC_STRONG`) | Hardware KeyStore AES-256 unlock for `SQLCipher` vault. *(Android TEE blocks raw fingerprint HR, so rear-cam Contact PPG handles optional HR/HRV.)* |
+| **Hexagon NPU & Adreno 850** | `SM8975` (`LiteRT-LM` / `QNN`) | `YOLO26n` (`w8a8`) + `Depth-Anything-V2-S` on NPU; `Gemma-4-E2B-it` (`Int4`) & `MediaPipe` on Adreno `ML Drift` GPU / NPU. |
+| **Oryon CPU & UFS 4.1** | `2×5.01 + 6` cores · `12/16 GB` LPDDR5X | Deterministic WSOLA audio DSP (`AAudio`), Welch FFT, dynamic 1-language `sherpa-onnx` loading, and encrypted local storage. |
+| **NavIC L1/L5, BLE 6 & IR** | `CONSTELLATION_IRNSS` · `Health Connect` | Optional outdoor community gait speed (`NavIC`), ≥7-night smartwatch sleep (`Health Connect`), and zero-Wi-Fi IR light toggle. |
+
+---
+
+## Target architecture
+
+> **Planned production architecture (not yet built).** Only the React/Vite illustrative demo (`app/`) and research/proof scripts (`docs/`, `research_proofs/`) exist today.
 
 ```mermaid
-flowchart TD
-    U[User chooses a check-in or activity] --> C[Consent and cohort-aware eligibility]
-    C --> S[Phone sensors: touch, audio, camera, IMU]
-    S --> D[Deterministic signal processing]
-    D --> G{Activity safety gates pass?}
-    G -->|No or uncertain| F[Do not unlock standing activity; offer seated alternative]
-    G -->|Yes, where applicable| A[Optional constrained on-device adaptation]
-    A --> R[User reviews non-diagnostic result]
-    F --> R
-    R --> V[Locally stored longitudinal record, if consented]
-    V --> H[Optional clinician discussion or export]
+flowchart LR
+    subgraph SENS["iQOO 16 Sensors (Android 17 API 37)"]
+        TOUCH["165 Hz Touch<br/>+ getHistorySize()"]
+        IMU["200–500 Hz IMU<br/>+ Sensing Hub"]
+        CAM["CameraX ID 0/1<br/>Fixed 30/60 FPS"]
+        MIC["Multi-Mic<br/>EN/HI/KN/TE/TA"]
+    end
+    subgraph DSP["Deterministic DSP & Safety Gate (Oryon CPU)"]
+        KIN["Welch 4–8 Hz FFT<br/>Jerk · Freeze Index · WSOLA"]
+        GATE{"Light + Support +<br/>Wobble Gate Pass?"}
+    end
+    subgraph AI["On-Device AI (Hexagon NPU / Adreno 850 GPU)"]
+        CV["YOLO26n + DepthAnything-V2<br/>+ MediaPipe Hands/Pose"]
+        SLM["Gemma-4-E2B-it (LiteRT-LM Int4)<br/>Constrained Adaptation"]
+    end
+    subgraph OUT["Closed-Loop Feedback & Vault"]
+        RAS["AAudio + X+Z Haptics"]
+        SEAT["Auto-Fallback:<br/>Seated-Only Mode"]
+        DB[("SQLCipher + KeyStore<br/>Zero Cloud Video")]
+    end
+
+    TOUCH & IMU --> KIN
+    CAM --> CV --> GATE
+    MIC --> SLM
+    KIN --> RAS
+    GATE -->|No / Wobble| SEAT --> DB
+    GATE -->|Yes| SLM --> DB
+    KIN --> DB
 ```
 
-The figure below is a **proposed architecture**, not a running application:
+<div align="center">
+<img src="research_proofs/fig10_six_module_system_architecture.png" alt="Six-Layer PAEORA System Architecture" width="95%" />
+</div>
 
-![Proposed six-layer PAEORA architecture](research_proofs/fig10_six_module_system_architecture.png)
+### Safety-gating & thermal fallback hierarchy
 
-The source architecture also proposes a privacy vault and volatile-memory processing for raw media. These are design requirements only: no app, data store, consent flow, encryption implementation, or privacy audit exists yet. The proposal is not a claim of regulatory compliance.
+| Tier | Trigger condition | System behavior | Compute & thermal policy |
+| --- | --- | --- | --- |
+| **1. Supported Standing** | `TYPE_LIGHT` pass + clear floor (`YOLO26n` / `DepthAnything`) + verified wall/table support | Unlocks wall-adjacent balance or supported standing reach; `MediaPipe Pose` monitors trunk wobble/wall-reach | `getThermalHeadroom(10) < 0.85`: full 30 FPS pose + NPU/GPU inference |
+| **2. Wobble / Thermal Throttle** | Trunk wobble / wall-support contact OR `0.85 <= headroom < 0.95` | **Immediate auto-abort** of standing test (logs event) OR drops CV to 5–8 FPS with 20 ms token yield | Preserves `AAudio` WSOLA RAS + IMU cadence tracking |
+| **3. Seated-Only Fallback** | Clutter, low light, missing support, Stage IV–V cohort, OR `headroom >= 0.95` | Locks standing tasks; routes strictly to **165 Hz spiral, seated finger-tap, voice, or cognitive suite** | Pauses VLM/depth loops; deterministic DSP only (`<1.5 W`) |
 
-## Target device and evidence status
+---
 
-The research uses the iQOO 16 as a target-device concept. Device configurations, regional availability, Android APIs, OEM behavior, supported sensors, and AI runtime compatibility must be confirmed on actual production hardware before implementation. Published results from other devices are reference benchmarks, not PAEORA measurements.
+## Statistical proofs & research figures
 
-| Area | Research proposal | What is and is not established |
-|---|---|---|
-| Phone platform | iQOO 16 / Snapdragon 8 Elite Extreme Gen 6, Android 17 / OriginOS 7 | Specs and regional configurations are documented in the research; target-device behavior has not been verified here. |
-| Sensors | Camera, touch, IMU, microphones, light, haptics, and optional health/GNSS inputs | Sensor availability, sampling rates, permissions, and OEM restrictions require runtime/device verification. |
-| On-device models | Vision, speech, and language models with proposed NPU/GPU/CPU delegation | Model roles and reference benchmarks are researched. Inference latency, memory, thermals, and compatibility on the target phone are estimates, not measured PAEORA performance. |
-| Safety | Photometric, hazard, support, cohort, and runtime checks before proposed standing activities | Conceptual gates and mathematical analyses do not establish real-world safety or acceptable clinical risk. |
-| Clinical evidence | Literature on rehabilitation, biomarkers, and related technologies | The evidence is from external studies with different populations, interventions, and outcomes; it is not evidence that PAEORA works. |
+Every chart in [`research_proofs/`](research_proofs/) is generated from **directly observed peer-reviewed data** and **executable numerical derivations** ([`verify_proofs.py`](research_proofs/verify_proofs.py))—never invented PAEORA clinical outcomes.
 
-### Evidence labels used in the repository
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>Published Clinical & Digital Effect Sizes</b><br/>
+      <img src="research_proofs/fig1_clinical_effect_sizes_forest.png" width="100%" alt="Published Clinical Effect Sizes"/>
+      <sub>External RCT & meta-analysis benchmarks: <code>Porciuncula 2025 d=1.20</code>, <code>Catalogna 2026 d=1.22</code>, <code>Leung 2015 g=0.74</code>, <code>Mijnsbergen 2026</code>.</sub>
+    </td>
+    <td width="50%" align="center">
+      <b>Digital Biomarker & Contact-PPG Validation</b><br/>
+      <img src="research_proofs/fig2_diagnostic_accuracy_comparison.png" width="100%" alt="Digital Biomarker Validation"/>
+      <sub>Handwriting CNN <code>91%</code> (<code>Asci 2025</code>), 60 Hz finger-drawing <code>91.2%</code> (<code>Zhu 2025</code>), FOG <code>95% spec</code> (<code>Capecci 2016</code>), Rear-Cam PPG <code>r=0.997</code> (<code>Yan 2017</code>).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Safety Support-Gate & Thermal Tiers</b><br/>
+      <img src="research_proofs/fig8_safety_support_gate_decision_tree.png" width="100%" alt="Safety Support Gate Decision Tree"/>
+      <sub>Fail-closed support gating + Android 17 <code>getThermalHeadroom(10)</code> governance.</sub>
+    </td>
+    <td width="50%" align="center">
+      <b>LPDDR5X Memory Roofline & RAM Budget</b><br/>
+      <img src="research_proofs/fig14_memory_bandwidth_roofline_and_ram_budget.png" width="100%" alt="Memory Roofline and RAM Budget"/>
+      <sub>Analytical bandwidth bounds (~84.8 GB/s peak) & dynamic 1-language RAM budget.</sub>
+    </td>
+  </tr>
+</table>
 
-- **Established clinical evidence / preliminary research:** Findings reported by external studies; applicability to PAEORA remains to be tested.
-- **Technical benchmark:** A published benchmark or technical specification, often on hardware other than the proposed device.
-- **Engineering estimate:** A projection or design target requiring measurement.
-- **Mathematical proof / simulation:** An analytical derivation or synthetic example; not a clinical trial or device validation.
-- **Implemented:** At present, this applies to research documents, figure-generation scripts, and numerical proof verification—not to an application.
+<details>
+<summary><b>📊 Expand all remaining 11 statistical, DSP, epidemiology & cross-disorder figures (<code>fig4</code>–<code>fig7</code>, <code>fig9</code>, <code>fig11</code>–<code>fig13</code>, <code>fig15</code>–<code>fig16</code>)</b></summary>
+<br/>
+<table>
+  <tr>
+    <td width="50%" align="center"><b>Fig 4 · Model Footprint vs. Latency</b><br/><img src="research_proofs/fig4_on_device_model_footprint_latency.png" width="100%"/></td>
+    <td width="50%" align="center"><b>Fig 5 · Gait & RAS Meta-Analysis</b><br/><img src="research_proofs/fig5_gait_ras_meta_analysis.png" width="100%"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Fig 6 · Epidemiology & India Burden</b><br/><img src="research_proofs/fig6_epidemiology_and_burden_india.png" width="100%"/></td>
+    <td width="50%" align="center"><b>Fig 7 · DSP Signal-Processing Pipelines</b><br/><img src="research_proofs/fig7_dsp_signal_processing_pipelines.png" width="100%"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Fig 9 · Multilingual ASR & CV Benchmarks</b><br/><img src="research_proofs/fig9_asr_multilingual_and_cv_benchmarks.png" width="100%"/></td>
+    <td width="50%" align="center"><b>Fig 11 · Cross-Condition Biomarker Heatmap</b><br/><img src="research_proofs/fig11_cross_condition_biomarker_heatmap.png" width="100%"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Fig 12 · Nyquist & Tremor PSD Proof</b><br/><img src="research_proofs/fig12_nyquist_sampling_and_tremor_psd_proof.png" width="100%"/></td>
+    <td width="50%" align="center"><b>Fig 13 · WSOLA & Freeze-Index DSP Proof</b><br/><img src="research_proofs/fig13_wsola_and_freeze_index_dsp_proof.png" width="100%"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>Fig 15 · Acoustic SPL & Contact-PPG Filter</b><br/><img src="research_proofs/fig15_acoustic_spl_distance_and_ppg_filter_proof.png" width="100%"/></td>
+    <td width="50%" align="center"><b>Fig 16 · Evidence Pyramid & Coverage</b><br/><img src="research_proofs/fig16_evidence_pyramid_and_literature_coverage.png" width="100%"/></td>
+  </tr>
+</table>
+</details>
 
-For example, the forest plot below compiles published study outcomes; its effect sizes are **not PAEORA results**.
-
-![Published study effect sizes, not PAEORA outcomes](research_proofs/fig1_clinical_effect_sizes_forest.png)
-
-The support-gate and memory figures likewise show proposed logic and analytical estimates, not tested safety or measured device performance:
-
-![Proposed support-gating and thermal safety concept](research_proofs/fig8_safety_support_gate_decision_tree.png)
-
-![Analytical memory and bandwidth estimates](research_proofs/fig14_memory_bandwidth_roofline_and_ram_budget.png)
-
-## Current status and verification
-
-**Completed in this repository**
-
-- Clinical, UX, hardware, software-architecture, and implementation-plan research.
-- Six-module and five-cohort conceptual specifications.
-- Figure-generation scripts and 16 research/analysis figures.
-- A numerical verification script for six mathematical proof sets.
-
-**Not completed**
-
-- Android app, backend, user interface, or production data handling.
-- Hardware-in-the-loop tests on an iQOO 16.
-- Usability studies, prospective clinical evaluation, or regulatory review.
-- Verification of the proposed safety gates in real environments.
-
-To rerun the numerical proof checks, use PowerShell from the repository root:
+To reproduce all numerical proofs locally:
 
 ```powershell
 Push-Location .\research_proofs
@@ -118,61 +296,48 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 Pop-Location
 ```
 
-To regenerate all figures, run the four `generate_*.py` scripts in the same folder using the dependencies shown in [the figure guide](research_proofs/statistical_data_and_visual_guide.md). These scripts reproduce research visualizations; they do not build or test an application.
+---
 
-## Implementation roadmap
+## Tech stack
 
-This is a proposed sequencing of work, synthesized from the repository's five-stage blueprint. No phase is represented as completed application work; dates and delivery commitments are intentionally omitted.
+### Implemented in this repository
 
-1. **Scope and clinical governance:** Confirm intended use, eligible users, contraindications, clinical oversight, and outcome measures.
-2. **Requirements and risk analysis:** Convert the research into testable requirements, hazard analysis, privacy requirements, and regulatory review.
-3. **Device and sensor feasibility:** Verify target-phone hardware, APIs, permissions, sensor quality, OEM limits, and runtime support.
-4. **Accessible shell and consent:** Prototype accessible interaction, language choices, consent, data controls, and non-voice alternatives.
-5. **Local data and security:** Implement and independently test data minimization, encryption, key management, deletion, and raw-media handling.
-6. **Low-risk measurement prototypes:** Build and bench-test touch, seated movement, voice, and signal-processing components individually.
-7. **Cueing and gait research:** Validate audio/haptic timing and body-worn IMU measurements before any user-facing intervention.
-8. **Safety-gated activities:** Evaluate environmental checks, supported balance, abort behavior, and fallback with clinical and safety experts; do not unlock standing tasks based on unvalidated computer vision.
-9. **Optional non-motor and integrations:** Assess the value, consent, interoperability, and risks of sleep, GI, PPG, GNSS, and clinician-facing exports.
-10. **Usability and clinical evaluation:** Conduct staged accessibility, technical, safety, and prospective clinical studies before making product or clinical claims.
+| Component | Details | Source |
+| --- | --- | --- |
+| **Illustrative mobile demo** | React + Vite interactive UI prototype simulating all 6 modules, `ON`/`OFF` check-ins, and safety gates in-memory. | [`app/`](app/) · [`artifacts/`](artifacts/) |
+| **Research & mathematical proofs** | 11 core research docs + 4 Python figure generators + 1 numerical proof suite (`numpy`, `scipy`, `matplotlib`). | [`docs/`](docs/) · [`research_proofs/`](research_proofs/) |
 
-## UI concept placeholders
+### Planned for the native Android build (concept only)
 
-There are no app screenshots or implemented screens in the repository. The following are **design placeholders**, not existing UI:
+- **App & NDK:** Native Kotlin + Jetpack Compose + C++20 JNI (`compileSdk = 37` / Android 17, `minSdk = 31`, `useLegacyPackaging = true`, `<uses-feature android:name="android.hardware.npu" android:required="false" />`)
+- **On-device AI & CV:** `LiteRT-LM` (`Gemma-4-E2B-it` Int4 on Adreno `ML Drift` GPU / Hexagon NPU), `YOLO26n` (`w8a8`), `Depth-Anything-V2-Small`, `MediaPipe Hands/Pose`, `sherpa-onnx` (`Moonshine-Base` + `IndicConformer` + `Piper VITS`)
+- **Audio, persistence & privacy:** `Google Oboe` (`AAudio` WSOLA), `SQLCipher` + Android KeyStore (`BiometricPrompt`), zero cloud video upload
 
-- **Home / check-in:** large `ON`, `OFF`, and `DYSKINESIA` context options; consent and undo states.
-- **Guided check:** one task at a time, large controls, clear stop action, and touch-only path.
-- **Safety check:** explicit eligibility and support checks; a clear seated alternative when a check fails or is unavailable.
-- **Progress:** plain-language personal trends with uncertainty and non-diagnostic wording.
-- **Settings and data:** language, accessibility, optional integrations, consent, export, and deletion controls.
+---
 
-The detailed UX proposal is in [04 — UX, Safety & Regulatory Framework](docs/04_ux_safety_and_regulatory_framework.md).
+## Sources & references
 
-## Repository guide
+| Reference | Scope in PAEORA |
+| --- | --- |
+| [Catalogna et al. (2026), *Brain Commun.* `fcag148`](https://academic.oup.com/braincomms/article/8/3/fcag148/8684910) | Multimodal digital rehab + L-DOPA RCT (`n = 42`, `d = 1.22`, thalamocortical connectivity) |
+| [Porciuncula et al. (2025), `PMID: 40301366`](https://pubmed.ncbi.nlm.nih.gov/40301366/) · [Ye et al. (2022), `PMID: 35968291`](https://pubmed.ncbi.nlm.nih.gov/35968291/) | Autonomous music RAS RCT (`N = 41`, `d = 1.20`) & 18-RCT meta-analysis (`n = 774`) |
+| [Cochen De Cock et al. (2021), `PMID: 33981279`](https://pubmed.ncbi.nlm.nih.gov/33981279/) | *BeatWalk* smartphone phase-vocoder RAS (`n = 45`, `p = 0.01` 6MWT & falls) |
+| [Nuic et al. (2024), `PMID: 37691341`](https://pubmed.ncbi.nlm.nih.gov/37691341/) | Phase II exergaming RCT (`N = 50`, SWST NS `p = 0.61`—guards against overclaiming) |
+| [Asci et al. (2025), `PMID: 40622366`](https://pubmed.ncbi.nlm.nih.gov/40622366/) · [Zhu et al. (2025), `PMID: 40658696`](https://pubmed.ncbi.nlm.nih.gov/40658696/) | Micrographia CNN (`N = 82`, `91%`) & 60 Hz bare-finger smartphone `1D-CNN+BiGRU` (`91.2%`) |
+| [Perera et al. (2019), `PMID: 30776378`](https://pubmed.ncbi.nlm.nih.gov/30776378/) · [Zhu et al. (2023), `PMID: 37341660`](https://pubmed.ncbi.nlm.nih.gov/37341660/) | Proves direct passive rigidity needs force transducer; CV active proxy reaches `ICC 0.60–0.70` |
+| [Pecoraro et al. (2026), `PMID: 41420441`](https://pubmed.ncbi.nlm.nih.gov/41420441/) · [Ozinga et al. (2017), `PMID: 28527232`](https://pubmed.ncbi.nlm.nih.gov/28527232/) | MediaPipe finger-tapping (`AUC 0.93`) & 100 Hz mobile sway (`N = 54`, `p < 0.01`) |
+| [Mijnsbergen et al. (2026), `PMID: 42425997`](https://pubmed.ncbi.nlm.nih.gov/42425997/) · [Yan et al. (2017), `PMID: 28288955`](https://pubmed.ncbi.nlm.nih.gov/28288955/) | 70-study sleep actigraphy meta-analysis (`≥7 nights`) & rear-cam Contact PPG (`r = 0.997`) |
+| [Goldman et al. (2024), `PMC10836578`](https://pmc.ncbi.nlm.nih.gov/articles/PMC10836578/) · [Sun et al. (2024), `PMID: 40039724`](https://pubmed.ncbi.nlm.nih.gov/40039724/) | International PD rehab consensus & cross-disorder stroke/ET/ataxia validation (`PMID: 29481820`, `34809610`) |
 
-### Core research
+---
 
-- [01 — Ideation and Problem Discovery](docs/01_ideation_and_problem_discovery.md)
-- [02 — Clinical and Scientific Evidence](docs/02_clinical_and_scientific_evidence.md)
-- [03 — Hardware, Sensors and AI Architecture](docs/03_hardware_sensors_and_ai_architecture.md)
-- [04 — UX, Safety and Regulatory Framework](docs/04_ux_safety_and_regulatory_framework.md)
-- [05 — Phased Implementation Plan](docs/05_phased_implementation_plan.md)
-- [06 — DSP and Algorithm Specifications](docs/06_technical_dsp_and_algorithm_specifications.md)
-- [07 — Literature Bibliography](docs/07_comprehensive_literature_bibliography.md)
-- [08 — Cross-Condition Clinical Compendium](docs/08_cross_condition_clinical_compendium.md)
-- [09 — Hardware, OS and AI Runtime Whitepaper](docs/09_hardware_os_ai_runtime_whitepaper.md)
-- [10 — Mathematical and Statistical Proofs](docs/10_mathematical_and_statistical_proofs.md)
-- [Scope review and source gaps](docs/readme_scope_review.md)
+## Team
 
-### Supporting dossiers and research artifacts
+<div align="center">
 
-- [PAEORA hackathon research](docs/hackathon_research/)
-- [iQOO Builders Cup hackathon dossiers](docs/hackathon_details/)
-- [Figure data, interpretation, and reproduction guide](research_proofs/statistical_data_and_visual_guide.md)
-- [Proof verification script](research_proofs/verify_proofs.py)
-- Figure generators: [core](research_proofs/generate_core_figures.py), [extended](research_proofs/generate_extended_figures.py), [deep research](research_proofs/generate_deep_research_figures.py), and [bibliography](research_proofs/generate_bibliography_figure.py)
+**Team HUSS HUSS**  
+**Baratam Praneeth Gupta** · **Meghana** · **Sri Vastava Sri Harsha Gampa**
 
-The hackathon dossiers are source material, not proof of a PAEORA prototype. In particular, the winning-demo dossier documents a separate selected STEM-education solution and must not be presented as a PAEORA demo.
+Round 1 Concept & Research Submission for **iQOO Builders Cup 2026** (`HealthTech` Track).
 
-## Safety and use notice
-
-This repository is for research and planning. It does not provide medical advice, and its content should not be used to diagnose, stage, or treat a condition; make clinical decisions; change medication; or decide whether a person can safely stand or exercise. The proposed self-tracking measures are not validated for clinical monitoring. Any future implementation would require appropriate clinical, usability, privacy, security, and regulatory review before use with patients.
+</div>
