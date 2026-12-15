@@ -23,7 +23,18 @@ neurosync/
 │   ├── 07_comprehensive_literature_bibliography.md
 │   ├── 08_cross_condition_clinical_compendium.md
 │   ├── 09_hardware_os_ai_runtime_whitepaper.md
-│   └── 10_mathematical_and_statistical_proofs.md
+│   ├── 10_mathematical_and_statistical_proofs.md
+│   ├── hackathon_details/
+│   │   ├── 01_hardware_sensors_stack.md
+│   │   ├── 02_models_and_runtimes.md
+│   │   ├── 03_competitive_intel.md
+│   │   ├── 04_tracks_and_problems.md
+│   │   ├── 05_scoring_top5_and_selection.md
+│   │   └── 06_winning_architecture_and_demo.md
+│   └── hackathon_research/
+│       ├── paeora_01_medical_evidence.md
+│       ├── paeora_02_tech_sensors_ai.md
+│       └── paeora_03_flaws_ux_mvp.md
 └── research_proofs/
     ├── statistical_data_and_visual_guide.md
     ├── generate_core_figures.py
@@ -60,6 +71,21 @@ neurosync/
 - [`08_cross_condition_clinical_compendium.md`](./docs/08_cross_condition_clinical_compendium.md) — Condition-by-condition clinical review across all **5 neurological cohorts** (PD, ET, PSP/MSA/CBS, Post-Stroke, Cerebellar Ataxia) with `5–11` verified primary studies per non-PD cohort, 5-tier applicability matrix (`fig11`), and red-flag escalation triggers.
 - [`09_hardware_os_ai_runtime_whitepaper.md`](./docs/09_hardware_os_ai_runtime_whitepaper.md) — Deep systems whitepaper covering `SM8975` (`84.8 GB/s` LPDDR5X roofline), Android 17 (API 37) vs. OriginOS 7 constraints, NPU/GPU/CPU delegate selection (`QNN`, `LiteRT-LM ML Drift`, `sherpa-onnx`), and 12/16 GB `REASON_MEMORY_LIMITER` budgets (`fig14`).
 - [`10_mathematical_and_statistical_proofs.md`](./docs/10_mathematical_and_statistical_proofs.md) — Formal derivations, theorems, and error bounds across 6 Proof Sets (`WSOLA COLA`, `Monocular Affine Depth & AND-Gate`, `165 Hz Nyquist & J_norm`, `cos(phi) Foreshortening, YIN & SPL Distance`, `Moore FI & Inverted-Pendulum Abort`, and `Sleep/PPG/Roofline/RAM`).
+
+### Hackathon Details (`docs/hackathon_details/`)
+These six dossiers cover the iQOO Builders Cup device stack, model/runtime choices, competition research, track/problem selection, and winning-demo architecture:
+- [`01_hardware_sensors_stack.md`](./docs/hackathon_details/01_hardware_sensors_stack.md) — iQOO 16 hardware, sensors, and platform constraints.
+- [`02_models_and_runtimes.md`](./docs/hackathon_details/02_models_and_runtimes.md) — On-device models, runtimes, benchmarks, and licensing.
+- [`03_competitive_intel.md`](./docs/hackathon_details/03_competitive_intel.md) — Competitive and hackathon landscape research.
+- [`04_tracks_and_problems.md`](./docs/hackathon_details/04_tracks_and_problems.md) — Track-by-track problem discovery and candidate solutions.
+- [`05_scoring_top5_and_selection.md`](./docs/hackathon_details/05_scoring_top5_and_selection.md) — Scoring framework and selected problem shortlist.
+- [`06_winning_architecture_and_demo.md`](./docs/hackathon_details/06_winning_architecture_and_demo.md) — Selected solution architecture and demo plan.
+
+### PAEORA Hackathon Research (`docs/hackathon_research/`)
+These supporting dossiers capture the hackathon-specific clinical evidence, iQOO 16 technical mapping, and product/MVP critique that informed the core PAEORA specifications:
+- [`paeora_01_medical_evidence.md`](./docs/hackathon_research/paeora_01_medical_evidence.md) — Clinical and biomedical evidence review, organized by PAEORA module.
+- [`paeora_02_tech_sensors_ai.md`](./docs/hackathon_research/paeora_02_tech_sensors_ai.md) — iQOO 16 sensor, hardware, and on-device AI architecture dossier.
+- [`paeora_03_flaws_ux_mvp.md`](./docs/hackathon_research/paeora_03_flaws_ux_mvp.md) — Product critique, accessible UX, scoped hackathon MVP, and evaluation strategy.
 
 ### Statistical Figures & Verification Scripts (`research_proofs/`)
 - [`statistical_data_and_visual_guide.md`](./research_proofs/statistical_data_and_visual_guide.md) — Complete visual guide documenting all **16 figures (`fig1`–`fig16`)**, source derivations, and exact `uv run` reproduction commands.
