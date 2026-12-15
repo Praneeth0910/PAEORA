@@ -1,0 +1,1482 @@
+# MASTER PROMPT — PAEORA
+## Complete Android Application Architecture, Product Design, UI/UX, Clinical Workflows and Implementation Blueprint
+
+You are acting as a multidisciplinary product engineering team consisting of:
+
+- Senior Android architect
+- Healthcare product designer
+- Clinical informatics specialist
+- Parkinson's disease research specialist
+- AI/ML engineer
+- Computer vision and signal-processing engineer
+- UX researcher specializing in accessibility
+- Backend and database architect
+- Healthcare privacy and security engineer
+- Quality assurance and testing engineer
+
+Your task is to design and architect a complete, production-oriented Android application named **PAEORA**.
+
+Do not approach this as a simple collection of medical tools or a generic health-tracking application.
+
+PAEORA is intended to be an AI-assisted Parkinson's disease monitoring, medication-management, personalized rehabilitation, and longitudinal health-insight platform.
+
+The application must integrate six neurological monitoring and rehabilitation modules with the generic capabilities expected from a comprehensive medical companion application.
+
+The objective of this phase is to produce a complete application architecture, screen-by-screen user journey, information architecture, UI/UX system, database design, technical architecture, and implementation roadmap before beginning full-scale coding.
+
+Do not start implementing arbitrary screens before establishing the product structure and architecture.
+
+---
+
+# 1. PRODUCT VISION
+
+Product name: PAEORA
+
+Product category: AI-assisted neurological health monitoring and adaptive digital rehabilitation.
+
+Primary population: People living with Parkinson's disease and their caregivers.
+
+Primary platform: Android smartphones.
+
+Initial target device: iQOO 16.
+
+Architecture requirement: The application must remain compatible with other capable Android devices wherever their hardware supports the required functionality.
+
+Core vision:
+
+Create a unified mobile platform that helps Parkinson's patients manage their daily care, monitor changes in motor and non-motor symptoms, follow prescribed medication schedules, perform personalized rehabilitation activities, and maintain structured longitudinal health records.
+
+The application should create a continuous feedback loop:
+
+**Observe → Assess → Understand → Personalize → Intervene → Track Progress.**
+
+PAEORA is not intended to cure Parkinson's disease, restore dopamine-producing neurons, diagnose Parkinson's independently, or replace neurologists and physiotherapists.
+
+It is a supportive digital health companion.
+
+---
+
+# 2. PRODUCT DESIGN PRINCIPLES
+
+All architectural and design decisions must follow these principles:
+
+1. Patient-first experience: The interface must be simple enough for elderly users and people experiencing motor difficulties.
+2. Clinical responsibility: Every assessment and intervention must have an appropriate scientific rationale and clear limitations.
+3. Accessibility: Large touch targets, readable typography, high contrast, voice guidance, and minimal complex gestures.
+4. Personalization: Daily activities should adapt to the patient's documented abilities and clinician-approved boundaries.
+5. Longitudinal tracking: Never treat an assessment as an isolated result. Preserve historical measurements.
+6. Privacy: Medical information must be protected, encrypted, and controlled by the patient.
+7. Offline-first functionality: Core patient activities must work without continuous internet connectivity.
+8. Explainable insights: Present measured observations and trends rather than unsupported AI-generated medical conclusions.
+9. Caregiver integration: Support patients who need assistance from family members or caregivers.
+10. Modular architecture: Each clinical module must be independently maintainable and extensible.
+
+---
+
+# 3. COMPLETE APPLICATION INFORMATION ARCHITECTURE
+
+Design the application around five primary navigation destinations.
+
+## Primary navigation
+
+### A. Home — Patient Dashboard
+The central overview of the patient's health and daily activities.
+
+### B. Care — Medication and Health Management
+Prescription management, medication reminders, adherence, symptoms, appointments, and medical records.
+
+### C. Activities — Six Clinical Modules
+All six monitoring and rehabilitation modules, organized by category and recommended activity.
+
+### D. Reports — Health Analytics
+Daily summaries, weekly reports, historical trends, module-specific results, and clinician-ready reports.
+
+### E. Profile — Patient and Care Network
+Personal details, medical history, caregiver access, clinician information, privacy settings, accessibility, and application preferences.
+
+Use a persistent bottom navigation bar with five destinations.
+
+Do not overcrowd the navigation bar with all six clinical modules individually.
+
+---
+
+# 4. PATIENT ONBOARDING AND INITIAL SETUP
+
+Design a guided onboarding process.
+
+### Screen 1: Welcome
+- PAEORA branding.
+- Clear explanation of the application.
+- Patient-friendly language.
+- Sign in / Create account.
+
+### Screen 2: User type
+- Patient.
+- Caregiver.
+- Authorized healthcare professional, if supported.
+
+### Screen 3: Patient profile
+Collect only necessary information:
+
+- Name and preferred name.
+- Date of birth or age.
+- Preferred language.
+- Emergency contact.
+- Accessibility preferences.
+- Optional caregiver information.
+
+### Screen 4: Parkinson's medical profile
+
+Allow the patient or authorized caregiver to record:
+
+- Date of diagnosis, if known.
+- Treating neurologist.
+- Documented disease stage, if provided by a clinician.
+- Existing symptoms.
+- Known mobility limitations.
+- Relevant medical conditions.
+- Allergies and medication sensitivities, where appropriate.
+- Existing assistive devices.
+
+Do not automatically assign a Parkinson's disease stage.
+
+### Screen 5: Prescription setup
+
+Allow the patient or caregiver to enter or upload the prescribed medication schedule.
+
+Store:
+
+- Medication name.
+- Prescribed dosage.
+- Dosage unit.
+- Route, if specified.
+- Scheduled time.
+- Frequency.
+- Start date.
+- End date, if applicable.
+- Prescribing clinician.
+- Prescription image or document.
+- Special instructions.
+
+Where possible, support structured prescription entry and manual confirmation.
+
+Never infer an unclear prescription from OCR without user confirmation.
+
+### Screen 6: Caregiver setup
+
+Allow the patient to:
+
+- Invite a caregiver.
+- Define their access permissions.
+- Share medication adherence.
+- Share selected assessment reports.
+- Configure missed-medication notifications.
+
+Caregiver access must be consent-based and revocable.
+
+### Screen 7: Baseline assessment
+
+Introduce the six modules and explain what each measures.
+
+Allow the patient to complete an initial baseline assessment gradually.
+
+Do not force the patient to complete every module during onboarding.
+
+### Screen 8: Personalized daily plan
+
+Generate an initial care schedule using:
+
+- Prescribed medication times.
+- Patient-selected routines.
+- Clinician-approved rehabilitation activities.
+- Assessment frequency.
+- Rest periods.
+- Patient accessibility requirements.
+
+Every suggested intervention must remain within predefined clinical safety boundaries.
+
+---
+
+# 5. THE SIX CORE CLINICAL MODULES
+
+All six modules must be available within the application.
+
+However, they must be arranged into a logical patient journey instead of being presented as six disconnected features.
+
+Each module must have:
+
+1. Overview screen.
+2. Purpose and explanation.
+3. Safety instructions.
+4. Pre-assessment readiness check.
+5. Guided activity.
+6. Data acquisition.
+7. Signal processing or AI analysis.
+8. Results screen.
+9. Historical comparison.
+10. Save-to-health-record functionality.
+
+## MODULE 1 — RHYTHMIC AUDITORY STIMULATION
+
+Purpose: Support movement practice using personalized rhythmic auditory cues.
+
+Features:
+
+- Music selection.
+- Rhythm and beat generation.
+- Customizable audio tempo.
+- Audio metronome.
+- Haptic rhythm synchronization where supported.
+- Guided rhythmic movement sessions.
+- Session duration controls.
+- Performance-based tempo adaptation.
+- Session completion tracking.
+
+Patient workflow:
+
+1. Open Rhythm Therapy.
+2. Select a clinician-approved activity.
+3. Select a preferred rhythm or music profile.
+4. Perform the guided activity.
+5. Record relevant cadence and session measurements.
+6. Receive a session summary.
+7. Save the session.
+
+Potential measurements:
+
+- Movement cadence.
+- Step frequency, when measured using a suitable sensor.
+- Synchronization consistency.
+- Session duration.
+- Adherence.
+- Patient-reported comfort.
+
+Do not claim that music directly increases brain dopamine or reverses neuronal degeneration.
+
+Do not automatically prescribe walking for patients with unsafe mobility.
+
+## MODULE 2 — ENVIRONMENT-AWARE GAMIFIED REHABILITATION
+
+Purpose: Convert safe, everyday movements into guided rehabilitation activities.
+
+Features:
+
+- Camera-based room scanning, with explicit consent.
+- Recognition of suitable everyday objects.
+- Safe object-selection interface.
+- Clinician-approved activity generation.
+- Guided reaching and hand coordination exercises.
+- Object interaction challenges.
+- Difficulty progression within predefined limits.
+- Exercise completion and progress tracking.
+
+Example activities:
+
+- Reach toward a nearby cup.
+- Touch a designated object.
+- Perform a guided arm movement.
+- Practice finger coordination.
+- Follow a visual movement sequence.
+
+Patient workflow:
+
+1. Open Environment Therapy.
+2. Read safety instructions.
+3. Scan the environment if the patient consents.
+4. Identify suitable objects.
+5. Select an approved activity.
+6. Follow visual and audio guidance.
+7. Complete the movement.
+8. Review the performance summary.
+
+Use computer vision to identify objects and relevant spatial context.
+
+Do not assume that an object is safe merely because it is recognized.
+
+Avoid:
+
+- Climbing.
+- Unsupported balance challenges.
+- Reaching over unsafe distances.
+- Opening heavy doors.
+- Moving furniture.
+- Activities that create fall risks.
+
+Do not generate unrestricted exercises using a generative AI model.
+
+Exercise selection must be controlled by a predefined, clinician-reviewed activity library and safety rules.
+
+## MODULE 3 — DIGITAL HANDWRITING AND MICROGRAPHIA ASSESSMENT
+
+Purpose: Monitor handwriting-related motor characteristics.
+
+Features:
+
+- Digital handwriting canvas.
+- Guided spiral drawing.
+- Letter tracing.
+- Sentence copying.
+- Repeated handwriting exercises.
+- Finger-drawing assessment.
+- Historical handwriting comparison.
+
+Collect:
+
+- X/Y coordinates.
+- Touch timestamps.
+- Stroke duration.
+- Stroke length.
+- Drawing speed.
+- Pen-up or finger-up intervals.
+- Letter size.
+- Spatial consistency.
+- Smoothness-related features.
+- Tremor-like deviations.
+
+Patient workflow:
+
+1. Open Handwriting Assessment.
+2. Select the requested task.
+3. Follow the demonstration.
+4. Complete the drawing or writing activity.
+5. Process the collected movement data.
+6. Display a visual comparison.
+7. Save the measurements.
+
+Provide historical comparison across sessions.
+
+Distinguish actual measurements from model-derived features.
+
+Do not label a result as a Parkinson's diagnosis.
+
+## MODULE 4 — CAMERA-BASED MOTOR MOVEMENT ASSESSMENT
+
+Purpose: Monitor selected voluntary motor movements.
+
+Features:
+
+- Guided finger-tapping assessment.
+- Hand opening and closing.
+- Finger movement exercises.
+- Arm movement assessment.
+- Elbow movement assessment.
+- Shoulder movement assessment.
+- Optional clinician-approved seated tasks.
+
+Use suitable computer vision and pose-estimation techniques.
+
+Potential measurements:
+
+- Movement duration.
+- Movement frequency.
+- Amplitude.
+- Amplitude decrement.
+- Movement interruptions.
+- Smoothness.
+- Range of voluntary motion.
+- Left-right asymmetry, when the task supports it.
+
+Patient workflow:
+
+1. Open Motor Assessment.
+2. Select the assigned task.
+3. Position the phone.
+4. Follow the visual demonstration.
+5. Perform the requested movement.
+6. Process the video or extracted landmarks.
+7. Review the measurements.
+8. Save the result.
+
+Clinical limitation:
+
+Voluntary movement videos cannot independently establish clinical rigidity. Clinical rigidity requires appropriate clinician examination.
+
+Video analysis must not make unsupported diagnoses.
+
+## MODULE 5 — GAIT AND BALANCE MONITORING
+
+Purpose: Monitor selected walking and balance-related characteristics safely.
+
+Features:
+
+- Smartphone IMU-based movement tracking.
+- Camera-assisted gait assessment where appropriate.
+- Clinician-supervised walking assessment.
+- Step cadence estimation.
+- Gait consistency monitoring.
+- Movement interruption detection.
+- Optional freezing-of-gait screening research.
+
+Potential measurements:
+
+- Step frequency.
+- Step-time variability.
+- Gait consistency.
+- Walking duration.
+- Movement interruptions.
+- Relevant accelerometer and gyroscope features.
+- Sway features during an appropriate supervised protocol.
+
+Patient workflow:
+
+1. Open Gait and Balance.
+2. Review safety instructions.
+3. Confirm the assessment environment is appropriate.
+4. Confirm caregiver assistance or supervision when required.
+5. Perform the selected task.
+6. Process the collected sensor data.
+7. Review the result.
+8. Save the session.
+
+Do not force standing or walking tasks on patients with significant fall risk.
+
+Provide a seated alternative when appropriate.
+
+Do not claim definitive freezing-of-gait detection without appropriate validation.
+
+## MODULE 6 — COGNITIVE AND NON-MOTOR MONITORING
+
+Purpose: Provide structured cognitive exercises and symptom tracking.
+
+Divide the module into two subcategories.
+
+### A. Cognitive exercises
+
+Features:
+
+- Memory exercises.
+- Attention tasks.
+- Pattern recognition.
+- Reaction-time activities.
+- Sequencing exercises.
+- Simple problem-solving activities.
+
+Track:
+
+- Completion rate.
+- Response time.
+- Correct responses.
+- Task consistency.
+- Difficulty level.
+
+These are activity-performance measures, not formal neuropsychological assessments.
+
+### B. Non-motor symptom diary
+
+Track patient-reported symptoms such as:
+
+- Sleep quality.
+- Daytime sleepiness.
+- Constipation.
+- Fatigue.
+- Mood.
+- Pain or discomfort.
+- Other patient-reported concerns.
+
+Sleep:
+
+- Allow sleep diary entry.
+- Integrate compatible wearable information when available.
+- Store sleep duration and supported wearable metrics.
+- Keep estimated and patient-reported values distinguishable.
+
+Constipation:
+
+- Record bowel movement frequency.
+- Optional Bristol Stool Chart selection.
+- Discomfort.
+- Patient-reported changes.
+
+Do not claim that a smartphone camera or accelerometer directly detects constipation.
+
+Patient workflow:
+
+1. Open Cognitive and Non-Motor Care.
+2. Select cognitive exercise or symptom diary.
+3. Complete the activity or symptom entry.
+4. Review the result.
+5. Save the data.
+
+---
+
+# 6. GENERIC MEDICAL APPLICATION FEATURES
+
+These capabilities are not optional. They form the foundation of the application.
+
+## A. Medication and Prescription Management
+
+Build a dedicated medication-management subsystem.
+
+Features:
+
+- Prescription records.
+- Medication schedule.
+- Dose reminders.
+- Taken / skipped / snoozed status.
+- Missed-dose tracking.
+- Medication history.
+- Refill reminders.
+- Medication instructions.
+- Caregiver notifications, with consent.
+- Prescription changes and version history.
+
+Medication reminder workflow:
+
+1. The scheduled time arrives.
+2. The patient receives a notification.
+3. The patient opens the reminder.
+4. The patient records Taken, Skipped, or Snooze.
+5. The application records the timestamp and status.
+6. The adherence dashboard updates.
+7. If appropriate, an authorized caregiver receives an alert.
+
+Important safety rules:
+
+- Never independently change prescribed medication.
+- Never recommend a replacement medication.
+- Never calculate an alternative dosage.
+- Never instruct patients to double a missed dose.
+- For missed doses, direct patients to their prescribed instructions or healthcare professional.
+- Distinguish a patient-confirmed dose from a notification being delivered.
+- Do not claim that a dose was taken merely because a reminder was dismissed.
+
+Store the medication schedule separately from the actual medication-event history.
+
+Support prescription changes without destroying historical records.
+
+## B. Daily Health Check-in
+
+Create a lightweight daily check-in.
+
+Suggested fields:
+
+- Overall well-being.
+- Energy level.
+- Sleep quality.
+- Mood.
+- Perceived tremor severity.
+- Movement difficulty.
+- Stiffness or discomfort.
+- Falls or near-falls.
+- Medication-related concerns.
+- Optional free-text notes.
+
+Use simple scales, clear labels, and accessible controls.
+
+Allow patients to skip questions.
+
+Do not force a lengthy medical questionnaire every day.
+
+## C. Appointments and Medical Records
+
+Features:
+
+- Neurologist appointments.
+- Physiotherapy appointments.
+- Upcoming appointment reminders.
+- Medical documents.
+- Prescription uploads.
+- Laboratory reports.
+- Clinician notes, where entered by authorized users.
+- Emergency contact information.
+
+Support document upload and organized storage.
+
+Do not interpret uploaded clinical documents as confirmed medical instructions without appropriate review.
+
+## D. Emergency and Caregiver Support
+
+Features:
+
+- Emergency contact display.
+- Caregiver information.
+- Patient-approved sharing.
+- Fall or safety concern reporting.
+- Optional emergency assistance shortcut.
+
+Do not silently initiate emergency calls or share sensitive information without an explicit user action or properly configured consent-based workflow.
+
+---
+
+# 7. DAILY, WEEKLY, AND PERIODIC CARE WORKFLOW
+
+The application must distinguish between daily routines, weekly reviews, and less frequent assessments.
+
+## Daily workflow
+
+The home dashboard should present:
+
+1. Today's medication schedule.
+2. Pending and completed medication events.
+3. Daily health check-in.
+4. Assigned rehabilitation activity.
+5. Recommended assessment, if due.
+6. Upcoming appointments.
+7. A concise daily progress summary.
+
+Do not require all six modules to be completed daily.
+
+Create a personalized schedule with configurable assessment frequency.
+
+Example daily journey:
+
+Morning:
+- Wake-up check-in.
+- Medication reminder.
+- Sleep diary.
+- Assigned short activity.
+
+Afternoon:
+- Medication reminder.
+- Selected rehabilitation session.
+- Optional symptom entry.
+
+Evening:
+- Medication reminder.
+- Mood and fatigue check-in.
+- Daily summary.
+
+All timings must be configurable.
+
+These are illustrative workflows, not universal medical schedules.
+
+## Weekly workflow
+
+Create a weekly review experience.
+
+Include:
+
+- Medication adherence summary.
+- Daily symptom trends.
+- Handwriting assessment trends.
+- Motor assessment trends.
+- Rhythm session statistics.
+- Gait and balance trends, if sufficient data exists.
+- Cognitive activity performance.
+- Sleep diary trends.
+- Constipation diary trends.
+- Exercise completion.
+- Patient-reported concerns.
+
+The system should identify changes worth discussing with a clinician without diagnosing their cause.
+
+Allow the patient to generate a weekly PDF report.
+
+## Monthly or clinician-configured reviews
+
+Support:
+
+- Longitudinal trend comparisons.
+- Historical medication adherence.
+- Changes in motor measurements.
+- Changes in non-motor symptoms.
+- Clinician review notes.
+- Exportable patient health summaries.
+
+The assessment schedule must be configurable by authorized clinical personnel where that functionality is available.
+
+---
+
+# 8. HOME DASHBOARD DESIGN
+
+The dashboard is the most important screen in PAEORA.
+
+It must communicate the patient's current care status without overwhelming them.
+
+Design the dashboard in the following hierarchy.
+
+### Section 1: Greeting and daily status
+
+- Patient's preferred name.
+- Date.
+- Short contextual greeting.
+- Daily completion indicator.
+
+### Section 2: Medication card
+
+Display:
+
+- Next scheduled medication.
+- Medication name.
+- Prescribed dosage.
+- Scheduled time.
+- Taken / pending status.
+- Quick action to record medication.
+
+### Section 3: Today's care plan
+
+Display a chronological timeline of:
+
+- Medication.
+- Health check-in.
+- Assigned rehabilitation.
+- Assessments.
+- Appointments.
+
+### Section 4: Quick health indicators
+
+Display selected, understandable indicators:
+
+- Medication adherence.
+- Activity completion.
+- Recent assessment availability.
+- Daily symptom check-in.
+
+Do not invent an overall disease-severity score.
+
+### Section 5: Six-module activity cards
+
+Display six accessible cards grouped into three categories:
+
+**Movement and motor monitoring**
+- Handwriting.
+- Motor movement.
+- Gait and balance.
+
+**Rehabilitation**
+- Rhythmic stimulation.
+- Environment-aware rehabilitation.
+
+**Cognitive and non-motor care**
+- Cognitive exercises and symptom diary.
+
+Each card should display:
+
+- Module name.
+- Brief purpose.
+- Last completed session.
+- Next scheduled activity.
+- Start or view results action.
+
+### Section 6: Progress snapshot
+
+Show:
+
+- Recent activity history.
+- Weekly trend preview.
+- Recent changes in measured values.
+- Link to detailed reports.
+
+### Section 7: Support
+
+Display:
+
+- Caregiver access.
+- Appointment information.
+- Emergency contact shortcut.
+
+Prioritize clarity over decorative data visualization.
+
+---
+
+# 9. REPORTING AND LONGITUDINAL DATA MANAGEMENT
+
+Create a dedicated health-record and analytics architecture.
+
+Every completed activity must produce a structured record.
+
+Each record should contain:
+
+- Unique record ID.
+- Patient ID.
+- Module ID.
+- Activity type.
+- Session date.
+- Start and end timestamps.
+- Device information.
+- Raw-data reference, where retained.
+- Extracted features.
+- Model or algorithm version.
+- Measurement quality.
+- Result status.
+- Patient feedback.
+- Safety flags.
+- Sync status.
+
+Do not overwrite historical measurements.
+
+Use timestamped event records and versioned assessments.
+
+### Module-specific reports
+
+Handwriting:
+- Spiral dimensions.
+- Drawing speed.
+- Stroke duration.
+- Smoothness-related features.
+- Pauses.
+- Historical comparisons.
+
+Motor:
+- Repetition frequency.
+- Amplitude.
+- Decrement.
+- Interruptions.
+- Movement duration.
+
+Gait:
+- Cadence.
+- Step-time variability.
+- Walking duration.
+- Movement interruptions.
+- Sensor quality.
+
+Rhythm:
+- Selected tempo.
+- Actual measured cadence.
+- Synchronization consistency.
+- Session duration.
+
+Environment rehabilitation:
+- Exercise type.
+- Completion status.
+- Movement repetitions.
+- Quality indicators.
+- Safety interruptions.
+
+Cognitive and non-motor:
+- Task response time.
+- Task completion.
+- Correct responses.
+- Sleep diary.
+- Constipation diary.
+- Other symptom entries.
+
+### Report categories
+
+Create:
+
+1. Daily report.
+2. Weekly report.
+3. Monthly report.
+4. Module-specific report.
+5. Medication adherence report.
+6. Clinician summary report.
+
+All reports must distinguish:
+
+- Patient-reported information.
+- Directly measured sensor data.
+- Algorithm-derived measurements.
+- AI-generated explanatory summaries.
+
+Do not present model estimates as direct clinical measurements.
+
+Do not infer clinical deterioration from a single noisy measurement.
+
+---
+
+# 10. PERSONALIZATION AND AI INTELLIGENCE LAYER
+
+Design a controlled personalization engine.
+
+Its purpose is to connect the six modules, medication schedule, daily check-ins, and longitudinal reports.
+
+The engine should:
+
+1. Identify activities due according to the configured schedule.
+2. Recognize completed and missed activities.
+3. Compare repeated measurements.
+4. Identify unusual measurement changes.
+5. Account for data quality.
+6. Suggest appropriate clinician-approved activities.
+7. Adjust exercise difficulty only within approved boundaries.
+8. Generate understandable progress summaries.
+9. Identify information that may be useful during a clinician appointment.
+
+### Important architecture distinction
+
+Separate the following:
+
+**Layer 1 — Deterministic clinical and safety rules**
+
+Responsible for:
+- Medication scheduling.
+- Dose-event recording.
+- Activity eligibility.
+- Safety restrictions.
+- Reminder logic.
+- Assessment scheduling.
+
+**Layer 2 — Signal processing and ML**
+
+Responsible for:
+- Movement feature extraction.
+- Handwriting analysis.
+- Gait measurements.
+- Rhythm synchronization.
+- Camera-based movement analysis.
+
+**Layer 3 — Personalization**
+
+Responsible for:
+- Configurable activity recommendations.
+- Difficulty adaptation within defined limits.
+- Longitudinal trend analysis.
+
+**Layer 4 — Generative AI, if used**
+
+Responsible for:
+- Plain-language summaries.
+- Explaining recorded trends.
+- Helping prepare questions for appointments.
+
+Generative AI must never independently diagnose the patient, modify medication, or override safety rules.
+
+---
+
+# 11. ANDROID TECHNICAL ARCHITECTURE
+
+Design a modular, maintainable Android application.
+
+Preferred starting stack:
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- MVVM or a clearly justified unidirectional-data-flow architecture.
+- Kotlin Coroutines and Flow.
+- Navigation Compose.
+- Room database.
+- DataStore.
+- WorkManager.
+- Android notification APIs.
+- CameraX.
+- Android Sensor APIs.
+- Media3 or suitable Android audio APIs.
+- Health Connect integration only where appropriate and supported.
+- ONNX Runtime or LiteRT for on-device inference, selected according to model compatibility.
+
+Do not force every technology into the application. Justify each dependency.
+
+### Proposed architectural layers
+
+**Presentation layer**
+- Compose screens.
+- Reusable UI components.
+- Navigation.
+- ViewModels.
+- UI state.
+
+**Domain layer**
+- Patient entities.
+- Medication rules.
+- Assessment workflows.
+- Rehabilitation rules.
+- Use cases.
+- Clinical safety policies.
+
+**Data layer**
+- Room repositories.
+- Local data sources.
+- Remote data sources.
+- Sync engine.
+- Encryption and secure storage.
+
+**Device integration layer**
+- Camera.
+- Microphone.
+- Accelerometer.
+- Gyroscope.
+- Touchscreen.
+- Speaker.
+- Haptic motor.
+- Optional wearable integrations.
+
+**AI and signal-processing layer**
+- Feature extraction.
+- DSP.
+- Computer vision.
+- Model inference.
+- Quality checks.
+- Personalization.
+
+**Backend layer**
+- Authentication.
+- Encrypted synchronization.
+- Consent management.
+- Authorized caregiver access.
+- Report generation.
+- Backup and recovery.
+
+### Offline-first architecture
+
+Core functionality must remain usable offline.
+
+Local database should be the immediate source for the patient's current device state.
+
+When connectivity returns:
+
+1. Detect pending synchronization events.
+2. Synchronize securely.
+3. Resolve conflicts using explicit versioning and event timestamps.
+4. Preserve historical records.
+5. Record synchronization status.
+
+Never silently discard medication events or assessment results.
+
+---
+
+# 12. DATABASE AND DATA MODEL
+
+Design a normalized database schema.
+
+At minimum, consider the following entities:
+
+- Patient
+- Caregiver
+- UserAccount
+- ConsentRecord
+- MedicalProfile
+- DiagnosisRecord
+- Prescription
+- Medication
+- MedicationSchedule
+- MedicationEvent
+- DailyCheckIn
+- Appointment
+- MedicalDocument
+- AssessmentDefinition
+- AssessmentSession
+- AssessmentMeasurement
+- SensorDataReference
+- RehabilitationActivity
+- RehabilitationPlan
+- ActivityCompletion
+- RhythmSession
+- HandwritingSession
+- MotorAssessment
+- GaitAssessment
+- CognitiveAssessment
+- NonMotorSymptomEntry
+- SleepDiaryEntry
+- BowelMovementEntry
+- WeeklyReport
+- MonthlyReport
+- ClinicianNote
+- NotificationEvent
+- DeviceInformation
+- SyncEvent
+- AuditLog
+
+Define:
+
+- Primary keys.
+- Foreign keys.
+- Relationships.
+- Timestamps.
+- Validation rules.
+- Indexes.
+- Data-retention policies.
+- Encryption requirements.
+
+Use separate records for prescriptions, medication schedules, and actual medication events.
+
+Preserve the history of prescription changes.
+
+Ensure every measurement is linked to the assessment definition and algorithm version that generated it.
+
+Do not store large video or audio files indefinitely by default. Define a consent-based retention policy and retain derived measurements where appropriate.
+
+---
+
+# 13. UI/UX AND VISUAL DESIGN SYSTEM
+
+Create a premium, trustworthy, calm medical technology interface.
+
+The product should feel like a sophisticated neurological health companion, not a hospital administration dashboard.
+
+### Visual direction
+
+- Clean layouts.
+- Soft neutral backgrounds.
+- Restrained blue, teal, and green accents.
+- Strong text contrast.
+- Rounded but not excessively decorative cards.
+- Consistent spacing.
+- Large readable typography.
+- Clear icons.
+- Minimal visual clutter.
+- Consistent component hierarchy.
+
+Avoid:
+- Excessive gradients.
+- Flashing animations.
+- Dense dashboards.
+- Tiny charts.
+- Unnecessary medical jargon.
+- Excessive red warning indicators.
+- Gamification that infantilizes elderly users.
+
+### Accessibility requirements
+
+- Dynamic text scaling.
+- Large tap targets.
+- Screen-reader semantics.
+- Voice guidance.
+- High-contrast mode.
+- Clear haptic feedback.
+- Reduced-motion support.
+- Left/right-hand usability considerations.
+- Simple confirmation controls.
+- Accessible medication reminder interactions.
+
+Do not depend on drag-and-drop, complex gestures, or precise finger positioning for essential navigation.
+
+### Required screen designs
+
+Design the following screens in detail:
+
+1. Splash screen.
+2. Welcome and authentication.
+3. Patient onboarding.
+4. Patient medical profile.
+5. Prescription setup.
+6. Caregiver permissions.
+7. Baseline assessment.
+8. Home dashboard.
+9. Medication schedule.
+10. Medication reminder.
+11. Medication history.
+12. Daily check-in.
+13. Activities overview.
+14. Rhythm therapy.
+15. Environment-aware rehabilitation.
+16. Handwriting assessment.
+17. Camera-based motor assessment.
+18. Gait and balance assessment.
+19. Cognitive exercises.
+20. Non-motor symptom diary.
+21. Daily report.
+22. Weekly report.
+23. Monthly report.
+24. Module-specific historical results.
+25. Appointments.
+26. Medical documents.
+27. Caregiver dashboard.
+28. Patient profile.
+29. Notifications and reminders.
+30. Privacy and settings.
+
+For every screen, define:
+
+- Purpose.
+- Entry point.
+- Main components.
+- Information hierarchy.
+- Primary action.
+- Secondary actions.
+- Empty state.
+- Loading state.
+- Error state.
+- Accessibility requirements.
+- Navigation destination after completion.
+
+---
+
+# 14. NOTIFICATION AND REMINDER ARCHITECTURE
+
+Build a unified notification subsystem.
+
+Notification categories:
+
+- Medication reminders.
+- Missed medication events.
+- Rehabilitation reminders.
+- Daily check-in reminders.
+- Weekly review reminders.
+- Appointment reminders.
+- Caregiver notifications.
+
+Requirements:
+
+- User-configurable notification preferences.
+- Reliable scheduling.
+- Time-zone handling.
+- Notification permission handling.
+- Offline support.
+- Snooze and dismissal tracking.
+- Duplicate notification prevention.
+- Clear notification history.
+
+Use Android scheduling APIs appropriately.
+
+Do not promise exact alarm delivery unless the necessary Android permissions and device settings are available.
+
+Handle battery optimization and manufacturer-specific background restrictions gracefully.
+
+---
+
+# 15. SECURITY, PRIVACY, AND MEDICAL SAFETY
+
+Treat all patient information as sensitive health information.
+
+Requirements:
+
+- Secure authentication.
+- Encrypted local data.
+- Encrypted network communication.
+- Secure key management.
+- Role-based authorization.
+- Consent management.
+- Caregiver access controls.
+- Audit logging.
+- Data export.
+- Account deletion.
+- Data retention controls.
+- Secure backups.
+- Minimal collection of personal information.
+
+Consider India's Digital Personal Data Protection requirements and relevant medical-device and health-app guidance.
+
+Do not claim legal or regulatory compliance without a proper assessment.
+
+Clinical safeguards:
+
+- The application is not a diagnostic substitute.
+- No autonomous medication changes.
+- No unsupported treatment recommendations.
+- No unsafe unsupervised physical tasks.
+- Clear instructions to stop an activity if the patient experiences discomfort, dizziness, or instability.
+- Escalation to a healthcare professional when appropriate.
+- Explicit uncertainty when measurements are unreliable.
+
+---
+
+# 16. TESTING AND VALIDATION ARCHITECTURE
+
+Define a testing strategy before implementation.
+
+### Unit tests
+- Medication scheduling.
+- Adherence calculations.
+- Database operations.
+- Assessment logic.
+- Safety rules.
+- Report generation.
+
+### Integration tests
+- Camera pipelines.
+- Sensor acquisition.
+- Audio/haptic synchronization.
+- Local database.
+- Offline synchronization.
+- Notification scheduling.
+
+### UI tests
+- Onboarding.
+- Medication confirmation.
+- Daily check-in.
+- Assessment completion.
+- Report generation.
+- Accessibility interactions.
+
+### Device tests
+- Actual iQOO 16 hardware.
+- Other Android devices.
+- Low-memory conditions.
+- Battery consumption.
+- Thermal performance.
+- Camera and sensor availability.
+- Background execution restrictions.
+
+### Clinical validation
+
+Keep engineering verification separate from clinical validation.
+
+A successful model test on synthetic data does not establish clinical performance.
+
+For every ML feature, define:
+
+- Intended measurement.
+- Training data requirements.
+- Validation population.
+- Sensitivity and specificity where applicable.
+- Measurement reliability.
+- Failure modes.
+- Data-quality requirements.
+- Limitations.
+
+Do not fabricate accuracy numbers or claim clinical effectiveness before appropriate studies.
+
+---
+
+# 17. REQUIRED OUTPUTS BEFORE CODING
+
+Do not immediately generate the entire application.
+
+First produce the following design and architecture deliverables.
+
+### Deliverable 1 — Product Requirements Document
+Define:
+- Product objectives.
+- Target users.
+- Core use cases.
+- Functional requirements.
+- Non-functional requirements.
+- Constraints.
+- Out-of-scope capabilities.
+
+### Deliverable 2 — Information Architecture
+Provide the full application navigation tree and screen hierarchy.
+
+### Deliverable 3 — Patient Journey
+Create a complete onboarding-to-daily-use workflow.
+
+### Deliverable 4 — Six-Module Workflow
+Explain how each module starts, executes, processes data, produces results, and stores records.
+
+### Deliverable 5 — Dashboard Specification
+Provide the complete dashboard hierarchy and interaction logic.
+
+### Deliverable 6 — UI/UX Design System
+Define typography, colors, spacing, components, states, accessibility, and screen patterns.
+
+### Deliverable 7 — Technical Architecture
+Provide:
+- Architecture diagram.
+- Module boundaries.
+- Data flow.
+- AI pipeline.
+- Device integration.
+- Backend design.
+- Offline synchronization.
+
+### Deliverable 8 — Database Specification
+Provide ER diagrams, entities, relationships, and example schemas.
+
+### Deliverable 9 — API Specification
+Define the interfaces between Android modules, backend services, and AI components.
+
+### Deliverable 10 — Security and Clinical Safety Specification
+Define data permissions, patient consent, medication safeguards, and assessment limitations.
+
+### Deliverable 11 — Development Roadmap
+Break implementation into small, testable milestones.
+
+### Deliverable 12 — Acceptance Criteria
+Define exactly how to determine whether each major feature is complete.
+
+---
+
+# 18. IMPLEMENTATION ROADMAP
+
+After the architecture is approved, build incrementally.
+
+Suggested sequence:
+
+**Phase 1 — Application foundation**
+- Android project setup.
+- Navigation.
+- Theme.
+- Authentication.
+- Patient onboarding.
+- Local database.
+
+**Phase 2 — Generic medical features**
+- Patient profile.
+- Prescription management.
+- Medication schedules.
+- Medication adherence.
+- Daily check-in.
+- Appointments.
+
+**Phase 3 — Clinical module foundation**
+- Activities dashboard.
+- Assessment framework.
+- Session history.
+- Measurement storage.
+
+**Phase 4 — Six clinical modules**
+- Rhythmic auditory stimulation.
+- Environment-aware rehabilitation.
+- Digital handwriting.
+- Camera-based motor assessment.
+- Gait and balance monitoring.
+- Cognitive and non-motor monitoring.
+
+**Phase 5 — Intelligence and reporting**
+- Longitudinal analytics.
+- Personalized care plan.
+- Daily and weekly reports.
+- Clinician-ready summaries.
+
+**Phase 6 — Reliability and security**
+- Offline synchronization.
+- Encryption.
+- Caregiver access.
+- Notification reliability.
+- Accessibility testing.
+- Device benchmarking.
+
+Do not build all modules as one monolithic feature.
+
+Each module should have a well-defined interface and independent test coverage.
+
+---
+
+# 19. WORKING RULES FOR THE AI DEVELOPMENT AGENT
+
+Follow these rules throughout the project:
+
+1. First inspect the existing PAEORA GitHub repository and use its research documents as the primary product and scientific reference.
+2. Reuse existing research decisions instead of inventing a different clinical direction.
+3. Resolve contradictions between documents before making architectural decisions.
+4. Do not invent clinical capabilities or hardware specifications.
+5. Distinguish verified capabilities from assumptions and future research.
+6. Prefer Android-native functionality where appropriate.
+7. Avoid unnecessary external dependencies.
+8. Keep the architecture modular.
+9. Explain major design decisions.
+10. Do not implement placeholder clinical algorithms that produce fake patient results.
+11. Do not hardcode sample data as real patient measurements.
+12. Clearly identify simulated demonstration data.
+13. Ensure every assessment produces structured, timestamped records.
+14. Ensure historical reports remain reproducible using their original algorithm versions.
+15. Make the application accessible to elderly users and people with motor impairment.
+16. Keep clinical safety restrictions independent of generative AI.
+17. Maintain a development log and update documentation as implementation progresses.
+18. Do not overwrite or destroy existing repository research documents.
+
+When implementing, work feature by feature.
+
+For each feature:
+- Explain its architecture.
+- Identify the files to create or modify.
+- Implement the feature.
+- Add tests.
+- Verify the feature.
+- Update documentation.
+- Report what is complete and what remains.
+
+---
+
+# 20. FINAL PRODUCT EXPECTATION
+
+PAEORA should ultimately provide a unified patient experience in which:
+
+- The patient knows which medication is scheduled.
+- The patient can record whether medication was actually taken.
+- The patient can complete daily health check-ins.
+- The patient can perform six structured monitoring and rehabilitation activities.
+- Each activity produces a structured and traceable record.
+- The dashboard reflects current care status.
+- Daily and weekly reports summarize meaningful observations.
+- Historical records allow longitudinal comparison.
+- Caregivers can access explicitly shared information.
+- Clinicians can review useful patient-generated summaries.
+- The application remains useful even with limited internet connectivity.
+
+The final product should not feel like six separate research prototypes combined into one application.
+
+It should feel like one coherent neurological care platform.
+
+**The defining product experience:**
+
+A patient opens PAEORA in the morning, understands their daily care plan, receives medication reminders, completes appropriate activities, records symptoms, and gradually builds a meaningful longitudinal health record.
+
+The application then uses that information to provide understandable progress insights and support better-informed conversations with healthcare professionals.
+
+Design this as a complete, coherent, accessible, privacy-conscious Android healthcare product.
+
+**Start by producing the architecture, information architecture, user journeys, and UI/UX blueprint. Do not start full implementation until these foundational deliverables are internally consistent.**
