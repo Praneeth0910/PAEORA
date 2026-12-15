@@ -1,31 +1,31 @@
 <div align="center">
 
-<img src="artifacts/paeora-mark.svg" alt="PAEORA logo" width="84" />
+<img src="artifacts/brand/paeora-app-icon.png" alt="PAEORA App Icon" width="96" />
 
 # PAEORA
 
-### Offline AI & Multi-Sensor Movement Rehabilitation · built for the **iQOO 16**
+### Smarter Care. Brighter Tomorrow. · built for the **iQOO 16**
 
 **A Round 1 offline-first rehabilitation and motor self-tracking concept showing how a single smartphone delivers closed-loop rhythmic cueing, 165 Hz tremor/micrographia biomarkers, and support-gated safety without cloud dependency.**
 
 <br/>
 
-![iQOO 16](https://img.shields.io/badge/iQOO-16-FFC328?style=for-the-badge&labelColor=111111)
-![Snapdragon 8 Elite Extreme Gen 6](https://img.shields.io/badge/Snapdragon-8%20Elite%20Extreme%20Gen%206-FAF9F6?style=for-the-badge&labelColor=111111)
-![Track](https://img.shields.io/badge/track-HealthTech-14B8A6?style=for-the-badge&labelColor=111111)
-![Status](https://img.shields.io/badge/status-Round%201%20concept%20%2B%20interactive%20UI%20demo-EEEEEE?style=for-the-badge&labelColor=111111)
-![Languages](https://img.shields.io/badge/offline%20voice-EN%20%C2%B7%20HI%20%C2%B7%20KN%20%C2%B7%20TE%20%C2%B7%20TA-EEEEEE?style=for-the-badge&labelColor=111111)
+![iQOO 16](https://img.shields.io/badge/iQOO-16-FFC328?style=for-the-badge&labelColor=0B2545)
+![Snapdragon 8 Elite Extreme Gen 6](https://img.shields.io/badge/Snapdragon-8%20Elite%20Extreme%20Gen%206-00B4D8?style=for-the-badge&labelColor=0B2545)
+![Track](https://img.shields.io/badge/track-HealthTech-10B981?style=for-the-badge&labelColor=0B2545)
+![Status](https://img.shields.io/badge/status-Round%201%20concept%20%2B%20interactive%20UI%20demo-7C3AED?style=for-the-badge&labelColor=0B2545)
+![Languages](https://img.shields.io/badge/offline%20voice-EN%20%C2%B7%20HI%20%C2%B7%20KN%20%C2%B7%20TE%20%C2%B7%20TA-E2E8F0?style=for-the-badge&labelColor=0B2545)
 
-<a href="#inside-the-app-workflow"><img src="https://img.shields.io/badge/interactive%20demo-app%2F%20(11%20screens)-FFC328?style=for-the-badge&labelColor=111111" alt="Interactive Demo" height="40" /></a>
-<a href="#statistical-proofs--research-figures"><img src="https://img.shields.io/badge/research%20proofs-16%20figures%20%2B%20verify__proofs.py-14B8A6?style=for-the-badge&labelColor=111111" alt="Research Proofs" height="40" /></a>
+<a href="#inside-the-app-workflow"><img src="https://img.shields.io/badge/interactive%20demo-app%2F%20(11%20screens)-FFC328?style=for-the-badge&labelColor=0B2545" alt="Interactive Demo" height="40" /></a>
+<a href="#statistical-proofs--research-figures"><img src="https://img.shields.io/badge/research%20proofs-16%20figures%20%2B%20verify__proofs.py-00B4D8?style=for-the-badge&labelColor=0B2545" alt="Research Proofs" height="40" /></a>
 
 **iQOO Builders Cup 2026** · Round 1 Concept · Team **HUSS HUSS** (**Baratam Praneeth Gupta**, **Meghana**, **Sri Vastava Sri Harsha Gampa**)
 
-[Status](#project-status-read-this-first) · [The problem](#the-problem) · [Daily workflow](#inside-the-app-workflow) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Statistical proofs](#statistical-proofs--research-figures) · [Sources](#sources--references)
+[Status](#project-status-read-this-first) · [The problem](#the-problem) · [Daily workflow](#inside-the-app-workflow) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Statistical proofs](#statistical-proofs--research-figures) · [Brand kit](#brand-identity--visual-assets) · [Sources](#sources--references)
 
 <br/>
 
-<img src="artifacts/paeora-hero.svg" alt="PAEORA animated hero banner" width="100%" />
+<img src="artifacts/brand/paeora-banner-header.png" alt="PAEORA — Smarter Care. Brighter Tomorrow. (AI-Assisted Monitoring · Medication Management · Personalized Rehabilitation)" width="100%" />
 
 </div>
 
@@ -41,6 +41,7 @@
 - [Target architecture](#target-architecture)
 - [Statistical proofs & research figures](#statistical-proofs--research-figures)
 - [Tech stack](#tech-stack)
+- [Brand identity & visual assets](#brand-identity--visual-assets)
 - [Sources & references](#sources--references)
 - [Team](#team)
 
@@ -328,6 +329,50 @@ Pop-Location
 | [Pecoraro et al. (2026), `PMID: 41420441`](https://pubmed.ncbi.nlm.nih.gov/41420441/) · [Ozinga et al. (2017), `PMID: 28527232`](https://pubmed.ncbi.nlm.nih.gov/28527232/) | MediaPipe finger-tapping (`AUC 0.93`) & 100 Hz mobile sway (`N = 54`, `p < 0.01`) |
 | [Mijnsbergen et al. (2026), `PMID: 42425997`](https://pubmed.ncbi.nlm.nih.gov/42425997/) · [Yan et al. (2017), `PMID: 28288955`](https://pubmed.ncbi.nlm.nih.gov/28288955/) | 70-study sleep actigraphy meta-analysis (`≥7 nights`) & rear-cam Contact PPG (`r = 0.997`) |
 | [Goldman et al. (2024), `PMC10836578`](https://pmc.ncbi.nlm.nih.gov/articles/PMC10836578/) · [Sun et al. (2024), `PMID: 40039724`](https://pubmed.ncbi.nlm.nih.gov/40039724/) | International PD rehab consensus & cross-disorder stroke/ET/ataxia validation (`PMID: 29481820`, `34809610`) |
+
+---
+
+## Brand identity & visual assets
+
+PAEORA's medical-tech visual system combines **Deep Navy (`#0B2545`)**, **Cyan-Teal (`#00B4D8`)**, **Emerald (`#10B981`)**, and **Neural Violet (`#7C3AED`)** across light, dark, and monochrome lockups.
+
+<div align="center">
+<img src="artifacts/brand/paeora-banner-wave.png" alt="PAEORA Wave Banner — Smarter Care. Brighter Tomorrow." width="100%" />
+</div>
+
+<br/>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="middle">
+<img src="artifacts/brand/paeora-logo-light.png" alt="PAEORA Primary Logo (Light)" width="85%" /><br/>
+<sub><b>Primary Light Lockup</b> · Branding Sheet 2</sub>
+</td>
+<td width="50%" align="center" valign="middle">
+<img src="artifacts/brand/paeora-logo-dark.png" alt="PAEORA Dark Mode Logo" width="85%" /><br/>
+<sub><b>Dark Mode Lockup</b> · Branding Sheet 2</sub>
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>View complete Branding Asset Sheets 1 & 2 + animated telemetry banner</b></summary>
+
+<br/>
+
+| Asset | Source |
+| --- | --- |
+| **Brand Asset Sheet 1** (App Icon `1024×1024`, README Header `2304×768`, Light/Dark Logos, Favicon) | [`artifacts/PAEORA Medical-Tech Brand Asset Sheet-1.png`](artifacts/PAEORA%20Medical-Tech%20Brand%20Asset%20Sheet-1.png) |
+| **Brand Asset Sheet 2** (App Icon, Wave Banner `1920×640`, Horizontal Tagline, Monochrome Light/Dark) | [`artifacts/PAEORA Branding Asset Sheet-2.png`](artifacts/PAEORA%20Branding%20Asset%20Sheet-2.png) |
+| **Animated RAS Waveform Banner** (Self-contained pulsing SVG) | [`artifacts/paeora-hero.svg`](artifacts/paeora-hero.svg) |
+
+<img src="artifacts/PAEORA%20Medical-Tech%20Brand%20Asset%20Sheet-1.png" alt="PAEORA Medical-Tech Brand Asset Sheet 1" width="100%" />
+<br/><br/>
+<img src="artifacts/PAEORA%20Branding%20Asset%20Sheet-2.png" alt="PAEORA Branding Asset Sheet 2" width="100%" />
+<br/><br/>
+<img src="artifacts/paeora-hero.svg" alt="PAEORA animated RAS waveform banner" width="100%" />
+
+</details>
 
 ---
 
