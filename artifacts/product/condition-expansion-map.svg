@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="PAEORA Condition-Configuration Layer and Neurological Expansion Map">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F0FDF4"/>
+    </linearGradient>
+    <filter id="shadow2" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0B2545" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="480" rx="20" fill="url(#bgGrad2)"/>
+  <text x="600" y="44" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="800" fill="#0B2545">Condition-Configuration Layer &amp; Clinical Expansion Map</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" fill="#475569">From docs/product/02_expanded_neurological_conditions.md · Parkinson's first; expansion requires condition-specific clinical review</text>
+
+  <!-- Left: Core Validated Focus + 5 Repo Cohorts -->
+  <g filter="url(#shadow2)">
+    <rect x="40" y="96" width="320" height="340" rx="16" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>
+    <rect x="40" y="96" width="320" height="44" rx="16" fill="#0B2545"/>
+    <rect x="40" y="124" width="320" height="16" fill="#0B2545"/>
+    <text x="200" y="124" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Primary Focus &amp; Core Cohorts</text>
+  </g>
+  <rect x="60" y="156" width="280" height="58" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+  <text x="74" y="178" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#1E3A8A">1. Parkinson's Disease (Primary)</text>
+  <text x="74" y="198" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#475569">Initial product &amp; validation anchor (incl. EOPD)</text>
+
+  <text x="60" y="238" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B2545">Repository-Covered Cross-Cohorts:</text>
+  <text x="66" y="262" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Essential Tremor (ET)</text>
+  <text x="66" y="286" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Atypical Parkinsonism (PSP, MSA, CBS)</text>
+  <text x="66" y="310" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Post-Stroke Motor &amp; Gait Recovery</text>
+  <text x="66" y="334" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Cerebellar Ataxia</text>
+
+  <rect x="60" y="356" width="280" height="60" rx="10" fill="#FEF3C7"/>
+  <text x="200" y="378" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">No Automatic Indication Reuse</text>
+  <text x="200" y="396" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#78350F">Software reuse ≠ clinical validity; each cohort</text>
+  <text x="200" y="410" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#78350F">needs separate protocol &amp; pilot review.</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 366 266 L 412 266" stroke="#00B4D8" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Middle: Condition-Configuration Layer -->
+  <g filter="url(#shadow2)">
+    <rect x="416" y="116" width="280" height="300" rx="16" fill="#0B2545"/>
+    <text x="556" y="150" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFC328">Condition-Configuration</text>
+    <text x="556" y="170" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFC328">Layer (Clinician-Controlled)</text>
+  </g>
+  <text x="438" y="204" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#38BDF8">Inputs:</text>
+  <text x="438" y="224" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Clinician-selected pathway &amp; age band</text>
+  <text x="438" y="242" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Mobility level &amp; assistive devices</text>
+  <text x="438" y="260" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Contraindications &amp; fatigue limits</text>
+
+  <line x1="438" y1="278" x2="674" y2="278" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="438" y="302" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#34D399">Outputs:</text>
+  <text x="438" y="322" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Enabled vs. hidden modules</text>
+  <text x="438" y="340" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Seated / wheelchair / ambulatory modes</text>
+  <text x="438" y="358" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Safety prompts &amp; stop conditions</text>
+  <text x="438" y="376" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Report templates &amp; interpretation limits</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 702 266 L 748 266" stroke="#10B981" stroke-width="3"/>
+
+  <!-- Right: Expansion Tiers -->
+  <!-- Tier 1 -->
+  <g filter="url(#shadow2)">
+    <rect x="754" y="96" width="406" height="106" rx="14" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+    <rect x="754" y="96" width="120" height="106" rx="14" fill="#10B981"/>
+    <rect x="858" y="96" width="16" height="106" fill="#10B981"/>
+    <text x="814" y="144" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">TIER 1</text>
+    <text x="814" y="164" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#ECFDF5">Strong Fit</text>
+    <text x="892" y="124" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B2545">Broad Multi-Module Candidates</text>
+    <text x="892" y="146" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Multiple Sclerosis (MS)</text>
+    <text x="892" y="165" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Huntington's Disease (HD)</text>
+    <text x="892" y="184" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Cerebral Palsy (CP · cross-age)</text>
+  </g>
+
+  <!-- Tier 2 -->
+  <g filter="url(#shadow2)">
+    <rect x="754" y="214" width="406" height="104" rx="14" fill="#FFFFFF" stroke="#00B4D8" stroke-width="1.5"/>
+    <rect x="754" y="214" width="120" height="104" rx="14" fill="#00B4D8"/>
+    <rect x="858" y="214" width="16" height="104" fill="#00B4D8"/>
+    <text x="814" y="261" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">TIER 2</text>
+    <text x="814" y="281" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#E0F2FE">Targeted</text>
+    <text x="892" y="242" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B2545">Focused Module Workflows</text>
+    <text x="892" y="264" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Traumatic Brain Injury (TBI)</text>
+    <text x="892" y="283" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Developmental Coordination Disorder</text>
+    <text x="892" y="302" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• ALS / Motor Neuron Disease (scoped)</text>
+  </g>
+
+  <!-- Tier 3 -->
+  <g filter="url(#shadow2)">
+    <rect x="754" y="330" width="406" height="106" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+    <rect x="754" y="330" width="120" height="106" rx="14" fill="#7C3AED"/>
+    <rect x="858" y="330" width="16" height="106" fill="#7C3AED"/>
+    <text x="814" y="378" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">TIER 3</text>
+    <text x="814" y="398" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#EDE9FE">Specialized</text>
+    <text x="892" y="358" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B2545">Specialized Future Configurations</text>
+    <text x="892" y="380" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• Spinal Cord Injury (SCI) &amp; Dystonia</text>
+    <text x="892" y="399" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• DMD / SMA &amp; Peripheral Neuropathy</text>
+    <text x="892" y="418" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#334155">• MCI &amp; Dementia (cognitive/caregiver)</text>
+  </g>
+</svg>

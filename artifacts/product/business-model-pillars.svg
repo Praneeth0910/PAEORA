@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="PAEORA B2B2C Business Model and Three Product Pillars">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00B4D8"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0B2545" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="540" rx="20" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#accentGrad)"/>
+
+  <!-- Header -->
+  <text x="600" y="48" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="24" font-weight="800" fill="#0B2545">PAEORA Connected Care &amp; Revenue Architecture (B2B2C + SaaS + Research)</text>
+  <text x="600" y="74" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" fill="#475569">Strategic hypothesis from docs/product/01_business_model.md · Illustrative pricing pending clinic discovery &amp; pilot validation</text>
+
+  <!-- Pillar 1: Patient -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="102" width="344" height="292" rx="16" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <rect x="44" y="102" width="344" height="48" rx="16" fill="#00B4D8"/>
+    <rect x="44" y="134" width="344" height="16" fill="#00B4D8"/>
+    <text x="66" y="132" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">1. PAEORA Patient (B2C Freemium)</text>
+    <text x="366" y="131" text-anchor="end" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#E0F2FE">FREE CORE</text>
+  </g>
+  <text x="66" y="176" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B2545">Basic — ₹0 / month (Never Paywalled)</text>
+  <text x="66" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Medication reminders &amp; adherence logs</text>
+  <text x="66" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Daily check-ins, care records &amp; core tasks</text>
+
+  <line x1="66" y1="230" x2="366" y2="230" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66" y="252" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0369A1">Plus — ₹199–₹299 / month</text>
+  <text x="66" y="272" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Advanced longitudinal trends &amp; reports</text>
+  <text x="66" y="290" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Expanded rehab personalization</text>
+
+  <line x1="66" y1="306" x2="366" y2="306" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66" y="328" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0369A1">Family — ₹399–₹599 / month</text>
+  <text x="66" y="348" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Multi-caregiver permissions &amp; coordination</text>
+  <rect x="66" y="362" width="300" height="22" rx="6" fill="#F0F9FF"/>
+  <text x="216" y="377" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0369A1">Essential safety &amp; records always free</text>
+
+  <!-- Pillar 2: Clinical (Primary Revenue) -->
+  <g filter="url(#cardShadow)">
+    <rect x="428" y="102" width="344" height="292" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <rect x="428" y="102" width="344" height="48" rx="16" fill="#0B2545"/>
+    <rect x="428" y="134" width="344" height="16" fill="#0B2545"/>
+    <text x="450" y="132" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">2. PAEORA Clinical (Clinic SaaS)</text>
+    <text x="750" y="131" text-anchor="end" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFC328">PRIMARY REVENUE</text>
+  </g>
+  <text x="450" y="176" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B2545">Starter — ₹2,999–₹4,999 / clinic / mo</text>
+  <text x="450" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Small clinic / solo neurology practice</text>
+
+  <line x1="450" y1="212" x2="750" y2="212" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="450" y="234" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#047857">Growth — ₹7,999–₹12,999 / clinic / mo</text>
+  <text x="450" y="254" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Growing neurology &amp; rehab teams</text>
+  <text x="450" y="272" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Longitudinal timelines &amp; assigned tasks</text>
+
+  <line x1="450" y1="288" x2="750" y2="288" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="450" y="310" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B2545">Enterprise — Custom Pricing</text>
+  <text x="450" y="330" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Multi-site hospitals, HIS &amp; telehealth APIs</text>
+  <rect x="450" y="362" width="300" height="22" rx="6" fill="#ECFDF5"/>
+  <text x="600" y="377" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" fill="#047857">Decision-support only · No auto-diagnosis</text>
+
+  <!-- Pillar 3: Research -->
+  <g filter="url(#cardShadow)">
+    <rect x="812" y="102" width="344" height="292" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <rect x="812" y="102" width="344" height="48" rx="16" fill="#7C3AED"/>
+    <rect x="812" y="134" width="344" height="16" fill="#7C3AED"/>
+    <text x="834" y="132" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">3. PAEORA Research (Institutions)</text>
+    <text x="1134" y="131" text-anchor="end" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#EDE9FE">GOVERNED</text>
+  </g>
+  <text x="834" y="176" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0B2545">Study-Management Contracts</text>
+  <text x="834" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Universities, hospitals &amp; clinical trials</text>
+  <text x="834" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Protocol-driven longitudinal follow-ups</text>
+
+  <line x1="834" y1="230" x2="1134" y2="230" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="834" y="252" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#6D28D9">Data Governance &amp; Provenance</text>
+  <text x="834" y="272" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Explicit ethics approval &amp; consent logs</text>
+  <text x="834" y="290" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Pseudonymized exports + quality flags</text>
+  <text x="834" y="308" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" fill="#475569">• Full audit trails &amp; withdrawal handling</text>
+
+  <rect x="834" y="362" width="300" height="22" rx="6" fill="#F5F3FF"/>
+  <text x="984" y="377" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" fill="#6D28D9">Zero sale of identifiable data or health ads</text>
+
+  <!-- Connecting arrows to Longitudinal Engine -->
+  <path d="M 216 394 L 216 424" stroke="#00B4D8" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <path d="M 600 394 L 600 424" stroke="#0B2545" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <path d="M 984 394 L 984 424" stroke="#7C3AED" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+  <!-- Bottom Bar: Longitudinal Event Engine -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="424" width="1112" height="86" rx="14" fill="#0B2545"/>
+    <text x="600" y="456" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Unified Consent-Governed Longitudinal Event Engine</text>
+    <text x="600" y="480" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" fill="#CBD5E1">All 6 modules emit structured, timestamped events (patient-reported vs. sensor-derived) with protocol version, data quality &amp; consent provenance</text>
+    <text x="600" y="498" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#FFC328">Go-to-Market: Discovery → Prototype → Clinical Collaboration → Supervised Pilot → Commercial Deployment</text>
+  </g>
+</svg>

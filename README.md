@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="artifacts/paeora-hero.svg" alt="PAEORA animated telemetry and rhythmic waveform banner" width="100%" />
+
 <img src="artifacts/brand/paeora-app-icon.png" alt="PAEORA App Icon" width="96" />
 
 # PAEORA
@@ -21,7 +23,7 @@
 
 **iQOO Builders Cup 2026** · Round 1 Concept · Team **HUSS HUSS** (**Baratam Praneeth Gupta**, **Meghana**, **Sri Vastava Sri Harsha Gampa**)
 
-[Status](#project-status-read-this-first) · [The problem](#the-problem) · [Daily workflow](#inside-the-app-workflow) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Statistical proofs](#statistical-proofs--research-figures) · [Brand kit](#brand-identity--visual-assets) · [Sources](#sources--references)
+[Status](#project-status-read-this-first) · [The problem](#the-problem) · [Daily workflow](#inside-the-app-workflow) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Statistical proofs](#statistical-proofs--research-figures) · [Business model](#business-model--commercial-strategy) · [Roadmap](#condition-expansion--product-roadmap) · [Sources](#sources--references)
 
 <br/>
 
@@ -41,6 +43,8 @@
 - [Target architecture](#target-architecture)
 - [Statistical proofs & research figures](#statistical-proofs--research-figures)
 - [Tech stack](#tech-stack)
+- [Business model & commercial strategy](#business-model--commercial-strategy)
+- [Condition expansion & product roadmap](#condition-expansion--product-roadmap)
 - [Brand identity & visual assets](#brand-identity--visual-assets)
 - [Sources & references](#sources--references)
 - [Team](#team)
@@ -332,6 +336,54 @@ Pop-Location
 
 ---
 
+## Business model & commercial strategy
+
+> **Strategic hypothesis (not yet market-validated):** The commercial value is not six isolated app features, but a unified, consent-governed **longitudinal patient record and clinician workflow** ([`docs/product/01_business_model.md`](docs/product/01_business_model.md)).
+
+<div align="center">
+<img src="artifacts/product/business-model-pillars.svg" alt="PAEORA B2B2C + SaaS + Research Business Model Architecture" width="100%" />
+</div>
+
+### Revenue model: B2B2C + Clinic SaaS + Research
+
+| Pillar | Tier | Illustrative Price | Target & Scope |
+| --- | --- | --- | --- |
+| **PAEORA Clinical** *(Primary revenue)* | **Starter / Growth / Enterprise** | `₹2,999–₹4,999` · `₹7,999–₹12,999/mo` · `Custom` | Solo neurology practices, rehab clinics, and multi-site hospitals: patient roster, longitudinal timelines, assigned home tasks, and exportable visit summaries. |
+| **PAEORA Patient** *(Free-to-start B2C)* | **Basic / Plus / Family** | `Free` · `₹199–₹299/mo` · `₹399–₹599/mo` | Essential medication reminders, safety checks, and care records **remain free forever**; paid tiers cover advanced longitudinal trends and multi-caregiver coordination. |
+| **PAEORA Research** *(Governed)* | **Institutional Contracts** | Study-specific | Universities & clinical trials: ethics-approved, consent-governed longitudinal exports with audit trails and quality flags. **Zero sale of identifiable data or health ads.** |
+
+---
+
+## Condition expansion & product roadmap
+
+Parkinson's disease is the **primary validated target**. Rather than hard-coding all six modules for every condition, PAEORA uses a **Condition-Configuration Layer** ([`docs/product/02_expanded_neurological_conditions.md`](docs/product/02_expanded_neurological_conditions.md)) so clinicians enable only safe, protocol-reviewed modules per cohort.
+
+<div align="center">
+<img src="artifacts/product/condition-expansion-map.svg" alt="PAEORA Condition-Configuration Layer and Expansion Tiers" width="100%" />
+</div>
+
+<br/>
+
+<div align="center">
+<img src="artifacts/product/phased-delivery-roadmap.svg" alt="PAEORA Phased Product Delivery Roadmap Phase 0 to Phase 6" width="100%" />
+</div>
+
+<details>
+<summary><b>Explore the full Product &amp; Governance Documentation Pack (docs/product/)</b></summary>
+
+| Document | Scope |
+| --- | --- |
+| [`01_business_model.md`](docs/product/01_business_model.md) | B2B2C + SaaS + Research strategy, pricing hypotheses, stakeholder map, GTM phases |
+| [`02_expanded_neurological_conditions.md`](docs/product/02_expanded_neurological_conditions.md) | Tier 1–3 neurological expansion candidates (MS, HD, CP, TBI, DCD, ALS) & condition-config layer |
+| [`03_presentation_deck_guidelines.md`](docs/product/03_presentation_deck_guidelines.md) | Pitch-deck narrative, slide-by-slide structure, and clinical claims guardrails |
+| [`04_demo_video_plan_and_script.md`](docs/product/04_demo_video_plan_and_script.md) | Scripted walkthrough, shot list, pacing, and production checklist |
+| [`05_clinical_safety_privacy_and_validation.md`](docs/product/05_clinical_safety_privacy_and_validation.md) | Safety boundaries, data governance, IRB/pilot validation plan, and claims policy |
+| [`06_product_roadmap_and_acceptance_criteria.md`](docs/product/06_product_roadmap_and_acceptance_criteria.md) | Phase 0–6 delivery plan, feature status rubric, and demo acceptance checklist |
+
+</details>
+
+---
+
 ## Brand identity & visual assets
 
 PAEORA's medical-tech visual system combines **Deep Navy (`#0B2545`)**, **Cyan-Teal (`#00B4D8`)**, **Emerald (`#10B981`)**, and **Neural Violet (`#7C3AED`)** across light, dark, and monochrome lockups.
@@ -369,8 +421,6 @@ PAEORA's medical-tech visual system combines **Deep Navy (`#0B2545`)**, **Cyan-T
 <img src="artifacts/PAEORA%20Medical-Tech%20Brand%20Asset%20Sheet-1.png" alt="PAEORA Medical-Tech Brand Asset Sheet 1" width="100%" />
 <br/><br/>
 <img src="artifacts/PAEORA%20Branding%20Asset%20Sheet-2.png" alt="PAEORA Branding Asset Sheet 2" width="100%" />
-<br/><br/>
-<img src="artifacts/paeora-hero.svg" alt="PAEORA animated RAS waveform banner" width="100%" />
 
 </details>
 

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="PAEORA Phased Product Delivery Roadmap Phase 0 to Phase 6">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2545"/>
+      <stop offset="100%" stop-color="#112E56"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC328"/>
+      <stop offset="35%" stop-color="#00B4D8"/>
+      <stop offset="70%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="380" rx="20" fill="url(#bgGrad3)"/>
+  <text x="600" y="44" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">PAEORA Phased Delivery Roadmap (Phase 0 → Phase 6)</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" fill="#94A3B8">From docs/product/06_product_roadmap_and_acceptance_criteria.md · All 6 modules feed one longitudinal record</text>
+
+  <!-- Timeline Spine -->
+  <rect x="70" y="114" width="1060" height="6" rx="3" fill="url(#lineGrad)"/>
+
+  <!-- Phase 0 -->
+  <circle cx="105" cy="117" r="14" fill="#FFC328" stroke="#0B2545" stroke-width="3"/>
+  <text x="105" y="122" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B2545">0</text>
+  <rect x="35" y="146" width="144" height="194" rx="12" fill="#17345E" stroke="#FFC328" stroke-width="1.2"/>
+  <text x="107" y="172" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFC328">Foundation</text>
+  <text x="47" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Non-goals &amp; safety</text>
+  <text x="47" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Event vocabulary</text>
+  <text x="47" y="232" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Device test plan</text>
+  <rect x="47" y="294" width="120" height="32" rx="6" fill="#0B2545"/>
+  <text x="107" y="314" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFC328">DONE (Specs + UI)</text>
+
+  <!-- Phase 1 -->
+  <circle cx="270" cy="117" r="14" fill="#38BDF8" stroke="#0B2545" stroke-width="3"/>
+  <text x="270" y="122" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B2545">1</text>
+  <rect x="198" y="146" width="144" height="194" rx="12" fill="#17345E" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="270" y="172" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#38BDF8">Patient Core</text>
+  <text x="210" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Offline Room DB</text>
+  <text x="210" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Meds &amp; check-ins</text>
+  <text x="210" y="232" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Basic care reports</text>
+  <rect x="210" y="294" width="120" height="32" rx="6" fill="#0B2545"/>
+  <text x="270" y="314" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#38BDF8">NEXT: Native MVP</text>
+
+  <!-- Phase 2 -->
+  <circle cx="435" cy="117" r="14" fill="#00B4D8" stroke="#0B2545" stroke-width="3"/>
+  <text x="435" y="122" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B2545">2</text>
+  <rect x="363" y="146" width="144" height="194" rx="12" fill="#17345E" stroke="#00B4D8" stroke-width="1.2"/>
+  <text x="435" y="172" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#00B4D8">Assessments</text>
+  <text x="375" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• 165 Hz handwriting</text>
+  <text x="375" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Seated finger-tap</text>
+  <text x="375" y="232" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Quality flags</text>
+  <rect x="375" y="294" width="120" height="32" rx="6" fill="#0B2545"/>
+  <text x="435" y="314" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#00B4D8">Non-Diagnostic</text>
+
+  <!-- Phase 3 -->
+  <circle cx="600" cy="117" r="14" fill="#10B981" stroke="#0B2545" stroke-width="3"/>
+  <text x="600" y="122" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B2545">3</text>
+  <rect x="528" y="146" width="144" height="194" rx="12" fill="#17345E" stroke="#10B981" stroke-width="1.2"/>
+  <text x="600" y="172" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#10B981">Rehab &amp; RAS</text>
+  <text x="540" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• WSOLA audio/haptic</text>
+  <text x="540" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Clinician task bank</text>
+  <text x="540" y="232" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Support safety gates</text>
+  <rect x="540" y="294" width="120" height="32" rx="6" fill="#0B2545"/>
+  <text x="600" y="314" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#10B981">Stop Controls</text>
+
+  <!-- Phase 4 -->
+  <circle cx="765" cy="117" r="14" fill="#34D399" stroke="#0B2545" stroke-width="3"/>
+  <text x="765" y="122" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B2545">4</text>
+  <rect x="693" y="146" width="144" height="194" rx="12" fill="#17345E" stroke="#34D399" stroke-width="1.2"/>
+  <text x="765" y="172" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#34D399">Gait &amp; Sensors</text>
+  <text x="705" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• 200 Hz IMU gait</text>
+  <text x="705" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Wall-adjacent checks</text>
+  <text x="705" y="232" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Seated fallbacks</text>
+  <rect x="705" y="294" width="120" height="32" rx="6" fill="#0B2545"/>
+  <text x="765" y="314" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#34D399">Device Verified</text>
+
+  <!-- Phase 5 -->
+  <circle cx="930" cy="117" r="14" fill="#A78BFA" stroke="#0B2545" stroke-width="3"/>
+  <text x="930" y="122" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0B2545">5</text>
+  <rect x="858" y="146" width="144" height="194" rx="12" fill="#17345E" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="930" y="172" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#A78BFA">Clinic &amp; Pilot</text>
+  <text x="870" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Clinician portal</text>
+  <text x="870" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Consent sharing</text>
+  <text x="870" y="232" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Supervised pilot</text>
+  <rect x="870" y="294" width="120" height="32" rx="6" fill="#0B2545"/>
+  <text x="930" y="314" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#A78BFA">IRB / Ethics Gate</text>
+
+  <!-- Phase 6 -->
+  <circle cx="1095" cy="117" r="14" fill="#7C3AED" stroke="#0B2545" stroke-width="3"/>
+  <text x="1095" y="122" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">6</text>
+  <rect x="1023" y="146" width="144" height="194" rx="12" fill="#17345E" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="1095" y="172" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#C4B5FD">Expansion</text>
+  <text x="1035" y="196" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Config layer</text>
+  <text x="1035" y="214" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Tier 1–3 cohorts</text>
+  <text x="1035" y="232" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">• Per-cohort pilots</text>
+  <rect x="1035" y="294" width="120" height="32" rx="6" fill="#0B2545"/>
+  <text x="1095" y="314" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#C4B5FD">Clinical Review</text>
+</svg>
