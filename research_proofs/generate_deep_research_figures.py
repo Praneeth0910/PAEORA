@@ -86,7 +86,7 @@ def fig11_cross_condition_heatmap():
     ax.set_xticklabels(modules, fontsize=9.2, fontweight="bold", color="#0F172A")
     ax.set_yticks(np.arange(n_rows) + 0.5)
     ax.set_yticklabels(list(reversed(conditions)), fontsize=9.4, fontweight="bold", color="#0F172A")
-    ax.set_title("NEUROSYNC Cross-Condition Applicability & Biomarker Safety Matrix (5 Cohorts x 6 Modules)",
+    ax.set_title("PAEORA Cross-Condition Applicability & Biomarker Safety Matrix (5 Cohorts x 6 Modules)",
                  fontsize=13.0, fontweight="bold", color="#0F172A", pad=14)
 
     legend_handles = [

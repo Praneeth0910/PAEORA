@@ -2,13 +2,13 @@
 
 **Epistemic Tagging Legend:** `[Established Clinical Evidence]` · `[Preliminary Research]` · `[Technical Benchmark]` · `[Engineering Estimate]` · `[Regulatory Framework]`
 
-> **Clinical Scope & Regulatory Posture:** NEUROSYNC is a **non-diagnostic physiotherapy-adjunct and longitudinal self-tracking companion**. Cohort tags (PD, ET, PSP/MSA/CBS, Post-Stroke, Cerebellar Ataxia) are **clinician-entered or caregiver-selected at onboarding**—the application never diagnoses or differentially assigns clinical labels autonomously.
+> **Clinical Scope & Regulatory Posture:** PAEORA is a **non-diagnostic physiotherapy-adjunct and longitudinal self-tracking companion**. Cohort tags (PD, ET, PSP/MSA/CBS, Post-Stroke, Cerebellar Ataxia) are **clinician-entered or caregiver-selected at onboarding**—the application never diagnoses or differentially assigns clinical labels autonomously.
 
 ---
 
 ## 1. Cross-Condition Applicability Matrix (`fig11` Locked Contract)
 
-The matrix below enforces a 1:1 mapping with [fig11_cross_condition_biomarker_heatmap.png](../research_proofs/fig11_cross_condition_biomarker_heatmap.png) across **5 Neurological Conditions × 6 NEUROSYNC Modules** using the exact five-tier applicability taxonomy:
+The matrix below enforces a 1:1 mapping with [fig11_cross_condition_biomarker_heatmap.png](../research_proofs/fig11_cross_condition_biomarker_heatmap.png) across **5 Neurological Conditions × 6 PAEORA Modules** using the exact five-tier applicability taxonomy:
 1. **`Primary / Established`** — Core intended indication backed by RCTs/meta-analyses or validated digital benchmarks.
 2. **`Validated Extension`** — Supported by primary digital/clinical studies in that cohort with condition-specific calibration.
 3. **`Seated-Only / Guarded`** — Permitted strictly in seated posture or under direct caregiver/wall-adjacent gating.
@@ -32,7 +32,7 @@ The matrix below enforces a 1:1 mapping with [fig11_cross_condition_biomarker_he
 ### 2.1 Parkinson's Disease (PD — Idiopathic & Early-Onset PD)
 - **Core Phenotype:** Asymmetric onset bradykinesia (`MDS-UPDRS 3.4` decrement and velocity halts), **4–6 Hz resting / re-emergent tremor**, progressive micrographia (`β_micro < 0`), hypophonia / hypokinetic dysarthria (`Ramig et al., 2018, PMID: 30264896`), Freezing of Gait (3–8 Hz trembling band over 0.5–3 Hz locomotor power; `Moore et al., 2008, PMID: 17928063`), and prodromal/autonomic non-motor features (constipation `OR = 2.27`, `Adams-Carr et al., 2016, PMID: 26345189`; sleep fragmentation `Mijnsbergen et al., 2026, PMID: 42425997`) `[Established Clinical Evidence]`.
 - **Indian EOPD Relevance:** `40–45%` of Indian PD patients experience onset between ages 22–49 (`Prasad et al., 2022, PMID: 36410307`), requiring discreet, workplace-viable `X+Z` haptic RAS and `<90 s/day` self-tracking `[Established Clinical Evidence]`.
-- **NEUROSYNC Protocol:** Full 6-module workflow for H&Y I–II.5; caregiver-assisted wall-adjacent Mode 5A and Mod 2 support gating for H&Y III; **hard seated-only lock for H&Y IV–V or recurrent unexplained fallers** (`Allen et al., 2013, PMID: 23533953`).
+- **PAEORA Protocol:** Full 6-module workflow for H&Y I–II.5; caregiver-assisted wall-adjacent Mode 5A and Mod 2 support gating for H&Y III; **hard seated-only lock for H&Y IV–V or recurrent unexplained fallers** (`Allen et al., 2013, PMID: 23533953`).
 
 ### 2.2 Essential Tremor (ET)
 - **Verified Evidence Base (6 Studies):**
@@ -42,7 +42,7 @@ The matrix below enforces a 1:1 mapping with [fig11_cross_condition_biomarker_he
   4. **Elble & Ellenbogen (2017)**, *Tremor Other Hyperkinet. Mov.*, 7:481 (`PMID: 28966878` / `PMC5618112` / `DOI: 10.7916/D89S20H7`) `[Preliminary Research]`: Digitizing tablet Archimedes spiral spectral/spatial metrics correlated with clinical FTM-TRS ratings at **`r = 0.94`** with comparable minimum detectable change.
   5. **Wang et al. (2025)**, *Mov. Disord. Clin. Pract.*, 12(11):1742–1755 (`PMID: 40776580` / `DOI: 10.1002/mdc3.70278`) `[Established Clinical Evidence]`: Scoping review of **120 studies** confirming reliability and clinical responsiveness of Digitized Archimedes Spiral Drawing Tests (DAST) in ET and PD.
   6. **Calvo & Ferrara (2021)**, *BMC Neurol.*, 21:444 (`PMID: 34809610`) `[Preliminary Research]`: `n = 59` cohort demonstrating smartphone accelerometry cleanly separates 13–18 Hz primary orthostatic tremor from lower-frequency ET/PD/Ataxia (`83%` sens / `100%` spec).
-- **NEUROSYNC Adaptations:** Mod 3 measures **6–10 Hz kinetic spectral peak + directional spiral axis** (unidirectional oscillation axis typical of ET vs. progressive radial shrinkage in PD); Mod 4 tracks seated vocal tremor (`F0` oscillation) and confirms **absence of finger-tap amplitude decrement**; Mod 1 gait RAS is disabled (`Not Indicated`).
+- **PAEORA Adaptations:** Mod 3 measures **6–10 Hz kinetic spectral peak + directional spiral axis** (unidirectional oscillation axis typical of ET vs. progressive radial shrinkage in PD); Mod 4 tracks seated vocal tremor (`F0` oscillation) and confirms **absence of finger-tap amplitude decrement**; Mod 1 gait RAS is disabled (`Not Indicated`).
 
 ### 2.3 Atypical Parkinsonism (PSP, MSA, CBS/CBD)
 - **Verified Evidence Base (11 Studies across PSP, MSA & CBS):**
@@ -80,7 +80,7 @@ The matrix below enforces a 1:1 mapping with [fig11_cross_condition_biomarker_he
   5. **Milne et al. (2017)**, *Neurorehabil. Neural Repair*, 31(7):609–622 (`PMID: 28595509` / `DOI: 10.1177/1545968317711917`) `[Established Clinical Evidence]`: Systematic review demonstrating intensive coordination, biofeedback, and gait rehabilitation benefits in genetic degenerative ataxias.
   6. **Leonardi et al. (2017)**, *Neurol. Sci.*, 38(3):459–463 (`PMID: 28039539` / `DOI: 10.1007/s10072-016-2800-x`) `[Preliminary Research]`: Pilot open-label study using wearable proprioceptive mechanical vibrations + inertial gait evaluation in hereditary cerebellar ataxia.
 - **Mandatory Cohort Adaptations:**
-  - **Irregular-Cadence False-FOG Mitigation:** Ataxic gait exhibits wide step-to-step timing variance that can inflate high-frequency energy ratios. Under the Cerebellar Ataxia profile, NEUROSYNC **disables standard PD Moore Freeze-Index false triggers** unless *both* a narrowband `3–8 Hz` trembling-in-place peak *and* concurrent locomotor (`0.5–3 Hz`) forward-power collapse occur; primary tracking instead logs **stride-time CV, double-support variability, and 165 Hz spiral radial overshoot / normalized jerk $J_{\text{norm}}$** (`Teulings et al., 1997, PMID: 9225749`).
+  - **Irregular-Cadence False-FOG Mitigation:** Ataxic gait exhibits wide step-to-step timing variance that can inflate high-frequency energy ratios. Under the Cerebellar Ataxia profile, PAEORA **disables standard PD Moore Freeze-Index false triggers** unless *both* a narrowband `3–8 Hz` trembling-in-place peak *and* concurrent locomotor (`0.5–3 Hz`) forward-power collapse occur; primary tracking instead logs **stride-time CV, double-support variability, and 165 Hz spiral radial overshoot / normalized jerk $J_{\text{norm}}$** (`Teulings et al., 1997, PMID: 9225749`).
   - **Guarded Pacing & Wall-Adjacent Mode:** Aggressive `+10–20%` RAS speed-ups are disabled; Mode 5A/5B standing sway operates strictly **wall-adjacent with caregiver oversight**.
 
 ---
@@ -95,7 +95,7 @@ The matrix below enforces a 1:1 mapping with [fig11_cross_condition_biomarker_he
 | **Voice (`Mod 4`)** | Monopitch, monoloudness (**hypophonia** at 30 cm), low HNR | **Vocal tremor** (`4–8 Hz` $F_0$ modulation) | Severe strained/stridor dysarthria (MSA) or palilalia (PSP) | Dysarthria or **aphasia** (use touch fallback) | **Scanning dysarthria** (irregular syllable/amplitude intervals) |
 
 ### Red-Flag Clinician Escalation Triggers (Non-Diagnostic Safety Prompts)
-NEUROSYNC surfaces a calm *"Share This Trend With Your Neurologist"* card (never diagnostic) when longitudinal logs cross any safety boundary:
+PAEORA surfaces a calm *"Share This Trend With Your Neurologist"* card (never diagnostic) when longitudinal logs cross any safety boundary:
 - **Repeated Mode 5A/5B Auto-Aborts** (`≥2` wobble/wall-reach events in 7 days) → Prompt seated-only lock + caregiver/clinician fall-risk review.
 - **New Orthostatic Symptoms (MSA/PD):** Repeated dizziness/lightheadedness check-ins → Prompt seated hydration/BP check with physician.
 - **Acute Unilateral Motor Drop (`Post-Stroke / General`):** Sudden `>30%` abrupt session-to-session paretic decline or new slurred speech → Prompt urgent medical evaluation (`FAST` safety reminder).

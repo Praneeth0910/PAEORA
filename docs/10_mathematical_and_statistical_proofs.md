@@ -1,7 +1,7 @@
 # 10 — Formal Mathematical, Signal-Processing & Statistical Proofs
 
 > [!NOTE]
-> This compendium provides **formal mathematical derivations, theorems, error bounds, and numerical proofs** across all 6 NEUROSYNC modules, optional Contact PPG, and the `iQOO 16` (`SM8975` / Android 17) memory-bandwidth envelope. All equations are numerically verified by [`../research_proofs/verify_proofs.py`](../research_proofs/verify_proofs.py) and match the DSP specifications in [06 — Technical DSP & Algorithm Specifications](./06_technical_dsp_and_algorithm_specifications.md). Zero application code is included.
+> This compendium provides **formal mathematical derivations, theorems, error bounds, and numerical proofs** across all 6 PAEORA modules, optional Contact PPG, and the `iQOO 16` (`SM8975` / Android 17) memory-bandwidth envelope. All equations are numerically verified by [`../research_proofs/verify_proofs.py`](../research_proofs/verify_proofs.py) and match the DSP specifications in [06 — Technical DSP & Algorithm Specifications](./06_technical_dsp_and_algorithm_specifications.md). Zero application code is included.
 
 ---
 
@@ -56,7 +56,7 @@ Because $(s, t)$ are unidentifiable from a single monocular image without known 
 
 $$d_{\text{metric}}(u_1, v_1) < d_{\text{metric}}(u_2, v_2) \iff d_{\text{rel}}(u_1, v_1) > d_{\text{rel}}(u_2, v_2)$$
 
-**Proof:** Because $f(Z) = s Z^{-1} + t$ has derivative $f'(Z) = -s Z^{-2} < 0$ for all $Z > 0$ and $s > 0$, $f$ is strictly monotonically decreasing on $(0, \infty)$. Therefore, within-frame ordinal rankings and quantile tiers (`Near / Arm's Reach`, `Mid / Clear Path`, `Far`) are **invariant** to unknown $(s, t)$, justifying NEUROSYNC's 3-tier ordinal gate paired with bounding-box support detection. $\square$
+**Proof:** Because $f(Z) = s Z^{-1} + t$ has derivative $f'(Z) = -s Z^{-2} < 0$ for all $Z > 0$ and $s > 0$, $f$ is strictly monotonically decreasing on $(0, \infty)$. Therefore, within-frame ordinal rankings and quantile tiers (`Near / Arm's Reach`, `Mid / Clear Path`, `Far`) are **invariant** to unknown $(s, t)$, justifying PAEORA's 3-tier ordinal gate paired with bounding-box support detection. $\square$
 
 ### Proposition 2.3 (Laplacian Variance Blur-Gate Scaling)
 **Statement:** Under isotropic Gaussian defocus/motion kernel $G_\sigma$ with Fourier response $\hat{G}_\sigma(\omega) = e^{-\frac{1}{2}\sigma^2 |\omega|^2}$, the Laplacian variance decays as $O(\sigma^{-4})$ for broadband edge energy.
@@ -149,7 +149,7 @@ The physical tolerance bound implied by a target $\text{CV} < 8\%$ depends criti
    - For uniform zero-mean placement jitter $d \sim \mathcal{U}(d_0 - \delta, d_0 + \delta)$, first-order $\text{CV}_{\text{lin}} \approx \frac{\delta}{\sqrt{3}\, d_0} < 0.08 \implies \delta < 4.16\text{ cm}$ (exact numerical integration gives $\delta_{\max} = 4.12\text{ cm}$).
 2. **Case B — Logarithmic dBFS Level ($\text{CV}_{\text{dBFS}} < 8\%$):**
    - Because $\text{SPL}_{\text{dBFS}}$ depends on the arbitrary negative reference level $S_0$ (e.g., $-20\text{ dBFS}$), $\text{CV}_{\text{dBFS}} = \sigma_{\text{dB}} / |S_0|$ is **not scale-invariant**: at $S_0 = -20\text{ dBFS}$, $\pm 2.22\text{ cm}$ produces $\Delta \text{SPL} \in [-0.67\text{ dB}, +0.67\text{ dB}]$ (only $\sim 3.3\%$ of $|-20\text{ dBFS}|$, easily meeting $<8\%$), whereas at $-6\text{ dBFS}$ the same shift would be $11.1\%$.
-   - **Operational Contract:** NEUROSYNC enforces **$\pm 2.2\text{ cm}$ mouth-to-mic distance discipline** at $d_0 = 30\text{ cm}$ (via an on-screen ruler/framing cue) and tracks longitudinal loudness stability via **dB standard deviation ($\sigma_{\text{dB}} \le 0.7\text{ dB}$)** alongside linear RMS $\text{CV}_{\text{lin}} < 8\%$.
+   - **Operational Contract:** PAEORA enforces **$\pm 2.2\text{ cm}$ mouth-to-mic distance discipline** at $d_0 = 30\text{ cm}$ (via an on-screen ruler/framing cue) and tracks longitudinal loudness stability via **dB standard deviation ($\sigma_{\text{dB}} \le 0.7\text{ dB}$)** alongside linear RMS $\text{CV}_{\text{lin}} < 8\%$.
 
 ![Proof Sets 4 & 6: Acoustic SPL Distance Sensitivity & Contact PPG Butterworth Filter](../research_proofs/fig15_acoustic_spl_distance_and_ppg_filter_proof.png)
 
@@ -224,7 +224,7 @@ Similarly, `Llama-3.2-3B` ($B_{\text{active}} \approx 1.80\text{ GB}$) at $\eta 
 3. **Mode C — Worst-Case CPU VLM Fallback + `640 MB` Depth Peak + `1024`-tok RAG:**
    $$M_{\text{app, C}} = 1{,}733 + 45 + 640 + 272 + 140 + 220 = \mathbf{3{,}050\text{ MB}} \quad (M_{\text{sys+app}} = 6.15\text{ GB})$$
 
-Even in worst-case Mode C, $M_{\text{app, C}} = 3.05\text{ GB} < 4.0\text{–}4.5\text{ GB}$ (conservative 12 GB SKU per-app `REASON_MEMORY_LIMITER` boundary), and even if the entire `2.58 GB` `.litertlm` file cache remains resident in DRAM simultaneously, total physical DRAM occupancy $6.15 + 2.58 = 8.73\text{ GB} < 12.0\text{ GB}$ (leaving `3.27 GB` physical margin on 12 GB and `7.27 GB` on 16 GB). Conversely, double-loading all 4 `IndicConformer` language packs (`~1.2 GB`) alongside a 4B VLM (`~4.5 GB`) would breach the 12 GB cgroup guard—mathematically proving NEUROSYNC's **1-active-language-in-RAM** and **on-demand RAG** invariants (`fig14` Panel B). $\square$
+Even in worst-case Mode C, $M_{\text{app, C}} = 3.05\text{ GB} < 4.0\text{–}4.5\text{ GB}$ (conservative 12 GB SKU per-app `REASON_MEMORY_LIMITER` boundary), and even if the entire `2.58 GB` `.litertlm` file cache remains resident in DRAM simultaneously, total physical DRAM occupancy $6.15 + 2.58 = 8.73\text{ GB} < 12.0\text{ GB}$ (leaving `3.27 GB` physical margin on 12 GB and `7.27 GB` on 16 GB). Conversely, double-loading all 4 `IndicConformer` language packs (`~1.2 GB`) alongside a 4B VLM (`~4.5 GB`) would breach the 12 GB cgroup guard—mathematically proving PAEORA's **1-active-language-in-RAM** and **on-demand RAG** invariants (`fig14` Panel B). $\square$
 
 ![Proof Set 6: SM8975 LPDDR5X Decode Roofline & 12/16 GB Android 17 RAM Budget](../research_proofs/fig14_memory_bandwidth_roofline_and_ram_budget.png)
 

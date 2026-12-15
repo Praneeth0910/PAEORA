@@ -18,7 +18,7 @@ plt.rcParams.update({
 
 def fig5_gait_ras():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 6.2), dpi=300)
-    fig.suptitle("NEUROSYNC Module 1 & 4: Published RAS Gait & LSVT Voice Clinical Evidence",
+    fig.suptitle("PAEORA Module 1 & 4: Published RAS Gait & LSVT Voice Clinical Evidence",
                  fontsize=13.2, fontweight="bold", color="#0F172A", y=0.97)
 
     # Panel A: Effect sizes
@@ -147,7 +147,7 @@ def fig7_dsp_pipelines():
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
-    ax.set_title("NEUROSYNC Deterministic DSP & Kinematic Pipelines (Oryon CPU — Zero Cloud)",
+    ax.set_title("PAEORA Deterministic DSP & Kinematic Pipelines (Oryon CPU — Zero Cloud)",
                  fontsize=13.2, fontweight="bold", color="#0F172A", pad=10)
 
     rows = [
@@ -189,7 +189,7 @@ def fig7_dsp_pipelines():
 
 def fig8_safety_and_thermal():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 6.6), dpi=300, gridspec_kw={"width_ratios": [1.45, 1]})
-    fig.suptitle("NEUROSYNC Safety Architecture: Support-Gated Rehab & Android 17 Thermal Governance",
+    fig.suptitle("PAEORA Safety Architecture: Support-Gated Rehab & Android 17 Thermal Governance",
                  fontsize=13.0, fontweight="bold", color="#0F172A", y=0.97)
 
     # Panel A: Safety gate state machine (wider gap between columns to eliminate text collisions)
@@ -328,7 +328,7 @@ def fig10_architecture():
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
-    ax.set_title("NEUROSYNC 6-Layer On-Device Architecture (iQOO 16 — SM8975 / Android 17)",
+    ax.set_title("PAEORA 6-Layer On-Device Architecture (iQOO 16 — SM8975 / Android 17)",
                  fontsize=13.2, fontweight="bold", color="#0F172A", pad=10)
 
     layers = [

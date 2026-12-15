@@ -1,4 +1,4 @@
-# NEUROSYNC — Deep-Research & Ideation Compendium for Movement-Disorder Digital Rehabilitation
+# PAEORA — Deep-Research & Ideation Compendium for Movement-Disorder Digital Rehabilitation
 
 **Repository Status:** Deep Clinical/Technical Research, Mathematical Proofs & Architectural Specification Complete (**Zero Application Code Written**)  
 **Clinical Positioning:** *Non-Diagnostic Physiotherapy-Adjunct & Longitudinal Self-Tracking Companion* (CDSCO MDR 2017 / ICMR AI Ethics 2023 / DPDP Act 2023 aligned)  

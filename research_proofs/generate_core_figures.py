@@ -51,7 +51,7 @@ def fig1_clinical_effect_sizes():
     ax.set_xlim(-1.55, 1.55)
     ax.set_xlabel("Published Effect Size (Cohen's d / Hedges' g / SMD)", fontsize=10, fontweight="bold", color="#0F172A")
     ax.set_title(
-        "NEUROSYNC Evidence Base: Published Clinical & Digital Effect Sizes (Verified Data)",
+        "PAEORA Evidence Base: Published Clinical & Digital Effect Sizes (Verified Data)",
         fontsize=12.5, fontweight="bold", color="#0F172A", pad=12
     )
     ax.grid(axis="x", linestyle="--", alpha=0.45)
@@ -212,7 +212,7 @@ def fig3_sensor_heatmap():
     ax.set_xticklabels(modules, fontsize=9.0, fontweight="bold", color="#0F172A")
     ax.set_yticks(np.arange(n_rows) + 0.5)
     ax.set_yticklabels(list(reversed(sensors)), fontsize=9.2, color="#1E293B")
-    ax.set_title("iQOO 16 Hardware & Sensor Utilization Matrix Across NEUROSYNC Modules",
+    ax.set_title("iQOO 16 Hardware & Sensor Utilization Matrix Across PAEORA Modules",
                  fontsize=12.8, fontweight="bold", color="#0F172A", pad=12)
 
     legend_handles = [
@@ -272,7 +272,7 @@ def fig4_model_footprint_latency():
     ax.set_ylim(1.0, 480)
     ax.set_xlabel("Model Disk / Quantized Weight Size (MB, log scale)", fontsize=10, fontweight="bold", color="#0F172A")
     ax.set_ylabel("Inference / TTFT Latency (ms, log scale)", fontsize=10, fontweight="bold", color="#0F172A")
-    ax.set_title("NEUROSYNC On-Device AI Stack: Model Footprint vs. Latency (Measured Ref vs. iQOO 16 Est.)",
+    ax.set_title("PAEORA On-Device AI Stack: Model Footprint vs. Latency (Measured Ref vs. iQOO 16 Est.)",
                  fontsize=12.4, fontweight="bold", color="#0F172A", pad=12)
     ax.grid(True, which="both", linestyle="--", alpha=0.4)
 

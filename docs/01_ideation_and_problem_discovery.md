@@ -1,6 +1,6 @@
 # 01 — Ideation, Problem Discovery & Critical Flaw Audit
 
-**Project:** NEUROSYNC *(Working Title)* — AI-Powered Parkinson's & Movement-Disorder Digital Rehabilitation Platform  
+**Project:** PAEORA — AI-Powered Parkinson's & Movement-Disorder Digital Rehabilitation Platform  
 **Scope:** Full-Scale 6-Module Personal HealthTech Research & Ideation Compendium  
 **Target Hardware:** `iQOO 16` (`SM8975` Snapdragon 8 Elite Extreme Gen 6, Android 17 / API 37, OriginOS 7)  
 **Mode:** Pure Ideation, Deep Clinical/Technical Research & System Architecture (**Zero Application Code**)  
@@ -27,7 +27,7 @@ People living with **Parkinson's disease (PD)** and related movement or neuroreh
 
 ## 2. Target Populations & Multi-Cohort Personas
 
-NEUROSYNC is designed primarily for idiopathic Parkinson's disease across severity tiers, while extending safely via condition-specific kinematics and safety locks to four adjacent neurological cohorts (detailed clinically in [08 — Cross-Condition Clinical Compendium](./08_cross_condition_clinical_compendium.md)):
+PAEORA is designed primarily for idiopathic Parkinson's disease across severity tiers, while extending safely via condition-specific kinematics and safety locks to four adjacent neurological cohorts (detailed clinically in [08 — Cross-Condition Clinical Compendium](./08_cross_condition_clinical_compendium.md)):
 
 | Persona | Clinical Profile & Age | Primary Daily Needs | Active Modules & Safety Boundary |
 |---|---|---|---|
@@ -43,9 +43,9 @@ NEUROSYNC is designed primarily for idiopathic Parkinson's disease across severi
 
 ## 3. Critical Flaw Audit & Architectural Pivots
 
-During multidisciplinary clinical and systems review of the initial NEUROSYNC ideation concepts, **five fundamental scientific, hardware, and safety flaws** were identified and eliminated prior to architectural lock:
+During multidisciplinary clinical and systems review of the initial PAEORA ideation concepts, **five fundamental scientific, hardware, and safety flaws** were identified and eliminated prior to architectural lock:
 
-| Original Assumption | Identified Flaw & Risk Class | Verified Evidence & Root Cause | Approved Architectural Pivot in NEUROSYNC |
+| Original Assumption | Identified Flaw & Risk Class | Verified Evidence & Root Cause | Approved Architectural Pivot in PAEORA |
 |---|---|---|---|
 | **1. "Infer cogwheel rigidity from camera FPS drops and lead-pipe rigidity from movement duration"** | **Clinically & Technically Invalid** *(False Biomarker)* | MDS-UPDRS Item 3.3 rigidity is resistance to **passive** joint stretch in a relaxed limb, requiring physical force/torque transduction (`Perera et al., 2019, PMID: 30776378`) `[Established Clinical Evidence]`. `CameraX` operates under fixed ISP/exposure frame intervals (`CONTROL_AE_TARGET_FPS_RANGE`); FPS drops reflect thermal throttling or low ambient lux, not muscle tone. Even dedicated contactless ML video pipelines achieve only moderate indirect correlation with clinical rigidity (`ICC = 0.60–0.70`, `Zhu et al., 2023, PMID: 37341660`) `[Preliminary Research]`. | **Pivot:** Strictly measure **active voluntary bradykinesia & tremor kinematics** via `MediaPipe Hands/Pose` (tapping frequency, normalized amplitude decrement, velocity zero-crossings, inter-tap halts >150 ms) (`Islam et al., 2023, PMID: 37608206`). **Never** claim passive rigidity measurement. |
 | **2. "Rhythmic music and exergaming directly increase striatal dopamine"** | **Neurochemical Overclaim** *(Regulatory & Scientific Misrepresentation)* | External auditory cues and behavioral motor training do not regenerate nigrostriatal dopaminergic neurons or substitute for levodopa/carbidopa pharmacotherapy. | **Pivot:** Ground Module 1 & 2 gains in **cerebello-thalamocortical (CTC) auditory-motor bypass** (`Ghai et al., 2018, PMID: 29323122`) `[Established Clinical Evidence]` and experience-dependent thalamocortical/prefrontal **functional connectivity reorganization** (`Catalogna et al., 2026, PMID: 42169775`) `[Preliminary Research]`. |
@@ -57,7 +57,7 @@ During multidisciplinary clinical and systems review of the initial NEUROSYNC id
 
 ## 4. Competitive Differentiation Matrix
 
-NEUROSYNC bridges the gap between high-cost clinical wearables, single-domain wellness trackers, and cloud-dependent research apps (`[Technical Benchmark]` / `[Engineering Estimate]` for NEUROSYNC target integration):
+PAEORA bridges the gap between high-cost clinical wearables, single-domain wellness trackers, and cloud-dependent research apps (`[Technical Benchmark]` / `[Engineering Estimate]` for PAEORA target integration):
 
 | Platform / System | Primary Target Cohort | Hardware & Cost Burden | Offline Privacy & Cloud Dependency | Sensor & AI Modalities | Clinical Safety & Support Gating | Indian Language & Ecosystem Fit |
 |---|---|---|---|---|---|---|
@@ -68,7 +68,7 @@ NEUROSYNC bridges the gap between high-cost clinical wearables, single-domain we
 | **mPower** *(Sage Bionetworks)* | PD research cohort observational data | Smartphone (research study app) | Cloud upload of voice/tapping/gait data | Touchscreen tap, sustained vowel, pocket gait | Observational data collection; no adaptive rehab or fall auto-abort | English-only research protocol; not a daily rehab companion |
 | **Beats Medical** | PD gait, dexterity & speech therapy | Smartphone + subscription | Cloud account / subscription | Static metronome audio + basic tapping/speech | Static tempo (non-IMU-closed-loop); lacks floor-hazard CV gate | English-centric; subscription cost barrier in India |
 | **Parkinson's KinetiGraph (PKG)** | Clinical PD motor fluctuation monitoring | Dedicated wrist logger (`₹1,00,000+` clinic unit) | Proprietary clinical upload & report | Continuous wrist accelerometry (`6–10 days`) | Diagnostic/clinical logging only; zero active rehab, voice, or GI | Clinic-mediated hardware unavailable in rural/peri-urban India |
-| **NEUROSYNC** *(Proposed Architecture)* | **PD (I–V) + ET, Atypical, Post-Stroke, Ataxia** | **Single Android flagship (`iQOO 16` / `SM8975`, ₹0 extra sensors)** | **100% On-Device** (`SQLCipher` + StrongBox; zero raw video/audio saved or uploaded) | **165 Hz touch, 200–500 Hz IMU, `X+Z` haptics, WSOLA audio, NPU CV (`YOLO26n` + Depth), `MediaPipe`, Contact PPG** | **Mandatory photometric + floor-hazard + ordinal depth + wall-support gates & Mode 5A/5B auto-abort** | **5 Offline Indian Languages (EN/HI/KN/TE/TA)** via `Moonshine-Base` + single-pack `IndicConformer` + `Piper VITS`; `<90 s/day` loop |
+| **PAEORA** *(Proposed Architecture)* | **PD (I–V) + ET, Atypical, Post-Stroke, Ataxia** | **Single Android flagship (`iQOO 16` / `SM8975`, ₹0 extra sensors)** | **100% On-Device** (`SQLCipher` + StrongBox; zero raw video/audio saved or uploaded) | **165 Hz touch, 200–500 Hz IMU, `X+Z` haptics, WSOLA audio, NPU CV (`YOLO26n` + Depth), `MediaPipe`, Contact PPG** | **Mandatory photometric + floor-hazard + ordinal depth + wall-support gates & Mode 5A/5B auto-abort** | **5 Offline Indian Languages (EN/HI/KN/TE/TA)** via `Moonshine-Base` + single-pack `IndicConformer` + `Piper VITS`; `<90 s/day` loop |
 
 ---
 

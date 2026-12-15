@@ -1,7 +1,7 @@
 # 05 — Full-Scale Phased Implementation & Verification Blueprint (Zero Application Code)
 
 > [!NOTE]
-> This is a **non-coding architectural, interface-contract, and bench-verification blueprint** for building **NEUROSYNC** as a 6-module, 5-condition longitudinal physiotherapy-adjunct companion on the **`iQOO 16`** (`SM8975` / Android 17 API 37 / OriginOS 7). Strictly zero application code has been written; all hardware latency and power targets are anchored to [03 — Hardware, Sensors & AI Architecture](./03_hardware_sensors_and_ai_architecture.md) and [09 — Hardware, Android 17 / OriginOS 7 & On-Device AI Runtime Whitepaper](./09_hardware_os_ai_runtime_whitepaper.md).
+> This is a **non-coding architectural, interface-contract, and bench-verification blueprint** for building **PAEORA** as a 6-module, 5-condition longitudinal physiotherapy-adjunct companion on the **`iQOO 16`** (`SM8975` / Android 17 API 37 / OriginOS 7). Strictly zero application code has been written; all hardware latency and power targets are anchored to [03 — Hardware, Sensors & AI Architecture](./03_hardware_sensors_and_ai_architecture.md) and [09 — Hardware, Android 17 / OriginOS 7 & On-Device AI Runtime Whitepaper](./09_hardware_os_ai_runtime_whitepaper.md).
 
 ---
 

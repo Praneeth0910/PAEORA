@@ -125,7 +125,7 @@ def draw_fig16():
     ax_cond = fig.add_subplot(gs[1, 1])
 
     fig.suptitle(
-        f"NEUROSYNC Evidence Pyramid & Reconciled Literature Coverage (N = {total_n} Unique Verified Sources)",
+        f"PAEORA Evidence Pyramid & Reconciled Literature Coverage (N = {total_n} Unique Verified Sources)",
         fontsize=13.4, fontweight="bold", color="#0F172A", y=0.968
     )
 

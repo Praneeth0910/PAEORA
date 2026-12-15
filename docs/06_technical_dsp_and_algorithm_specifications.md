@@ -1,9 +1,9 @@
 # 06 — Technical DSP, Kinematic & Algorithmic Specifications
 
 > [!NOTE]
-> This document specifies the **pure mathematical, signal-processing (DSP), computer-vision, and statistical algorithms** underpinning **NEUROSYNC's 6 modules, cross-condition differentiators, and optional Contact PPG**. Zero Android/Kotlin/Java/C++ application code is included. Formal derivations and numerical bounds appear in [10 — Mathematical & Statistical Proofs](./10_mathematical_and_statistical_proofs.md).
+> This document specifies the **pure mathematical, signal-processing (DSP), computer-vision, and statistical algorithms** underpinning **PAEORA's 6 modules, cross-condition differentiators, and optional Contact PPG**. Zero Android/Kotlin/Java/C++ application code is included. Formal derivations and numerical bounds appear in [10 — Mathematical & Statistical Proofs](./10_mathematical_and_statistical_proofs.md).
 
-![NEUROSYNC Deterministic DSP & Kinematic Pipelines](../research_proofs/fig7_dsp_signal_processing_pipelines.png)
+![PAEORA Deterministic DSP & Kinematic Pipelines](../research_proofs/fig7_dsp_signal_processing_pipelines.png)
 
 ---
 
@@ -45,7 +45,7 @@ Standing rehabilitation tasks (`Nuic et al., 2024, PMID: 37691341`; `Catalogna e
    - **Floor Hazard ROI:** Lower $45\%$ of normalized image height ($v \in [0.55H, H]$). Detection of cords, loose rugs, clutter, pets, or thermal/sharp hazards with confidence $p \ge 0.35$ triggers an **Immediate Standing Lock** and launches seated presets.
    - **Support ROI:** Detection of a sturdy wall edge, table, or chair back within the lateral/central safety zone.
 3. **Gate 3 — Ordinal Clearance Verification (`Depth-Anything-V2-Small`, `INT8` NPU, `24.8M` params, `arXiv:2406.09414`):**
-   - Monocular relative depth models output affine-transformed inverse depth $d_{\text{rel}}(u,v) = s \cdot d_{\text{metric}}^{-1}(u,v) + t$ with unknown scale $s > 0$ and shift $t$. NEUROSYNC therefore avoids uncalibrated metric claims and partitions frame quantiles into **3 ordinal tiers** (`Near / Arm's Reach`, `Mid / Clear Path`, `Far`) anchored to a bounding-box height / arm-span prior.
+   - Monocular relative depth models output affine-transformed inverse depth $d_{\text{rel}}(u,v) = s \cdot d_{\text{metric}}^{-1}(u,v) + t$ with unknown scale $s > 0$ and shift $t$. PAEORA therefore avoids uncalibrated metric claims and partitions frame quantiles into **3 ordinal tiers** (`Near / Arm's Reach`, `Mid / Clear Path`, `Far`) anchored to a bounding-box height / arm-span prior.
    - **Unlock Invariant:** Standing tasks unlock iff (a) floor ROI has `Mid/Far` ordinal clearance and zero hazards, AND (b) a wall/table/chair support lies in the `Near` tier **and** is explicitly confirmed by the user/caregiver.
 
 ### 2.2 Deterministic-Gate Dominance Invariant
@@ -56,7 +56,7 @@ Standing rehabilitation tasks (`Nuic et al., 2024, PMID: 37691341`; `Catalogna e
 ## 3. Module 3 — 165 Hz Bare-Finger Micrographia & Tremor DSP
 
 ### 3.1 `DisplayMetrics` DPI Calibration & `MotionEvent` Resampling
-Because touchscreen hardware reports coordinates in logical/physical pixels $(x_{\text{px}}, y_{\text{px}})$ whose physical pitch varies across panels and zoom modes, NEUROSYNC converts all coordinates into **millimeters** via Android `DisplayMetrics` (`xdpi`, `ydpi`) **before** computing kinematic velocities or pause ratios:
+Because touchscreen hardware reports coordinates in logical/physical pixels $(x_{\text{px}}, y_{\text{px}})$ whose physical pitch varies across panels and zoom modes, PAEORA converts all coordinates into **millimeters** via Android `DisplayMetrics` (`xdpi`, `ydpi`) **before** computing kinematic velocities or pause ratios:
 
 $$\Delta x_{\text{mm}, i} = \frac{25.4 \cdot (x_{\text{px}, i+1} - x_{\text{px}, i})}{\text{xdpi}}, \qquad \Delta y_{\text{mm}, i} = \frac{25.4 \cdot (y_{\text{px}, i+1} - y_{\text{px}, i})}{\text{ydpi}}$$
 
@@ -159,7 +159,7 @@ $$\text{FI}(t) = \frac{\int_{3.0\text{ Hz}}^{8.0\text{ Hz}} P_{a_z}(f)\,df}{\int
 ## 6. Module 6 — Cognitive Staircase, Rome IV/Bristol, Sleep Actigraphy & NavIC
 
 ### 6.1 Adaptive Cognitive Training Control (`Leung et al., 2015, PMID: 26519540`)
-Targeting the three empirically responsive cognitive domains—Working Memory ($g = 0.74$), Processing Speed ($g = 0.31$), and Executive Function ($g = 0.30$)—NEUROSYNC drives task difficulty level $L_k \in \{1, \dots, 12\}$ via a **2-up-1-down weighted adaptive staircase** targeting $\approx 70.7\text{–}80\%$ accuracy while logging motor-adjusted timing:
+Targeting the three empirically responsive cognitive domains—Working Memory ($g = 0.74$), Processing Speed ($g = 0.31$), and Executive Function ($g = 0.30$)—PAEORA drives task difficulty level $L_k \in \{1, \dots, 12\}$ via a **2-up-1-down weighted adaptive staircase** targeting $\approx 70.7\text{–}80\%$ accuracy while logging motor-adjusted timing:
 - **Difficulty Update:** Increment $L_{k+1} = \min(L_{\max}, L_k + 1)$ after $2$ consecutive correct responses within the response deadline; decrement $L_{k+1} = \max(1, L_k - 1)$ after $1$ error or timeout.
 - **Cognitive Biomarkers:** Track median Reaction Time ($\text{RT}_{\text{med}}$), Intra-Individual Variability ($\text{IIV}_{\text{SD}}$ and $\text{CV}_{\text{RT}} = \sigma_{\text{RT}} / \mu_{\text{RT}}$), span capacity ($d_{\text{span}}$), and motor-corrected Executive Switch Cost ($\Delta \text{RT}_{\text{switch}} = \text{RT}_{\text{switch}} - \text{RT}_{\text{repeat}}$), removing baseline finger-tap bradykinesia delay from pure cognitive slowing.
 
@@ -170,7 +170,7 @@ Targeting the three empirically responsive cognitive domains—Working Memory ($
   Used strictly for clinician-shared GI/autonomic trend summaries (`Yao et al., 2023, PMID: 36470230`; `Stocchi & Torti, 2017, PMID: 28805584`; `Quigley, 2023, PMID: 37579786`), never as a diagnostic output.
 
 ### 6.3 Health Connect `>=7-Night` Rolling Sleep Actigraphy (`PMID: 42425997`)
-Following `Mijnsbergen et al. (2026, PMID: 42425997)` (70-study meta-analysis proving single-night actigraphy is unreliable and requiring $\ge 7$ consecutive nights), NEUROSYNC computes rolling metrics only when $N_{\text{nights}} \ge 7$ within a 10-day window:
+Following `Mijnsbergen et al. (2026, PMID: 42425997)` (70-study meta-analysis proving single-night actigraphy is unreliable and requiring $\ge 7$ consecutive nights), PAEORA computes rolling metrics only when $N_{\text{nights}} \ge 7$ within a 10-day window:
 - **Total Sleep Time ($\text{TST}$):** Sum of epochs classified asleep between sleep onset and final wake.
 - **Wake After Sleep Onset ($\text{WASO}$):** Total awake minutes inside the sleep period.
 - **Sleep Efficiency ($\text{SE}$):** $\text{SE} = \frac{\text{TST}}{\text{Time in Bed (TIB)}} \times 100\%$.
@@ -198,7 +198,7 @@ Because Android's `BiometricPrompt` TEE blocks raw frames from the 3D Ultrasonic
 
 ## 8. Cross-Condition Kinematic & Safety Differentiators
 
-To support all 5 target neurological conditions safely without misclassifying non-PD waveforms, NEUROSYNC applies cohort-specific DSP rules and safety interlocks:
+To support all 5 target neurological conditions safely without misclassifying non-PD waveforms, PAEORA applies cohort-specific DSP rules and safety interlocks:
 
 | Condition | Distinguishing Kinematic / Acoustic Signature | Algorithmic Adaptation & False-Trigger Mitigation | Mandatory Safety Guardrail |
 |---|---|---|---|

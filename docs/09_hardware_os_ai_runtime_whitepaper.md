@@ -1,6 +1,6 @@
 # 09 — Hardware, Android 17 / OriginOS 7 & On-Device AI Runtime Whitepaper
 
-**Scope:** Systems, Silicon, OS Governance, Quantization & Memory-Roofline Whitepaper for **NEUROSYNC** on `iQOO 16` (`SM8975` / Android 17 API 37 / OriginOS 7).  
+**Scope:** Systems, Silicon, OS Governance, Quantization & Memory-Roofline Whitepaper for **PAEORA** on `iQOO 16` (`SM8975` / Android 17 API 37 / OriginOS 7).  
 **Document Policy:** Zero application source code. All architectural specifications are expressed via mathematical equations, runtime/delegate contracts, state diagrams, and `json` interface schemas. For the module-level sensor table, see [03 — Hardware, Sensors & AI Architecture](./03_hardware_sensors_and_ai_architecture.md); for full mathematical proofs, see [10 — Mathematical & Statistical Proofs](./10_mathematical_and_statistical_proofs.md).
 
 ---
@@ -9,7 +9,7 @@
 
 ### 1.1 Snapdragon 8 Elite Extreme Gen 6 (`SM8975`) Compute Domains
 
-NEUROSYNC's six clinical modules intentionally partition deterministic signal processing, dense neural vision, autoregressive multimodal reasoning, and non-autoregressive Indic/English speech across four distinct silicon domains on the 2nm Qualcomm Snapdragon 8 Elite Extreme Gen 6 (`SM8975`, announced September 22, 2026) (`[Technical Benchmark]`):
+PAEORA's six clinical modules intentionally partition deterministic signal processing, dense neural vision, autoregressive multimodal reasoning, and non-autoregressive Indic/English speech across four distinct silicon domains on the 2nm Qualcomm Snapdragon 8 Elite Extreme Gen 6 (`SM8975`, announced September 22, 2026) (`[Technical Benchmark]`):
 
 1. **Oryon Prime & Performance CPU Cluster (up to 5.0 GHz):** Executes low-latency deterministic C++20 DSP pipelines (`WSOLA` audio time-stretching, `165 Hz` cubic-spline micrographia resampling, Welch FFTs, `YIN` periodicity, `0.5–4.0 Hz` Butterworth PPG filtering) and `sherpa-onnx` ARM64 XNNPACK INT8 non-autoregressive speech models (`Silero VAD`, `Moonshine-Base`, `IndicConformer`, `Piper VITS`), keeping the NPU and GPU completely uncontended during audio turns.
 2. **Hexagon NPU (HVX / HMX + Element Accelerator + Micro Tile Inferencing):** Supports native **INT2 / INT4 / INT8 / FP16** execution, **64-bit memory virtualization**, **Hexagon Direct Link**, and dedicated **VTCM** (Vector Tightly Coupled Memory) scratchpads (`+35%` neural speed and `+14–33%` perf/watt over prior generation). Hosts Module 2 real-time vision (`YOLO26n` `w8a8`, `Depth-Anything-V2-Small` INT8) and on-demand RAG indexing (`EmbeddingGemma-300M`).
@@ -37,9 +37,9 @@ where $\text{BW}_{\text{peak}} = 84.8\text{ GB/s}$ (`LPDDR5X` 64-bit @ `10,667 M
 
 ## 2. Android 17 (API 37) Verified Contracts vs. OriginOS 7 OEM Policies
 
-To prevent brittle engineering assumptions, NEUROSYNC strictly separates verified AOSP API 37 platform rules from `[Preliminary / OEM Behavior]` policies observed on OriginOS / vivo / iQOO ROMs.
+To prevent brittle engineering assumptions, PAEORA strictly separates verified AOSP API 37 platform rules from `[Preliminary / OEM Behavior]` policies observed on OriginOS / vivo / iQOO ROMs.
 
-| Policy / API Surface | Provenance Class | Concrete Platform Behavior | NEUROSYNC Architectural Mitigation |
+| Policy / API Surface | Provenance Class | Concrete Platform Behavior | PAEORA Architectural Mitigation |
 |---|---|---|---|
 | **`<uses-feature android:name="android.hardware.npu" android:required="false" />`** | **Verified Android 17 (API 37)** (`developer.android.com`) | Mandatory manifest declaration on API 37 for direct NPU driver access. Setting `required="false"` permits installation and execution across test devices. | Pair NPU delegate initialization with runtime `SM8975` HTP driver probe + automatic **Adreno 850 GPU (`LiteRT ML Drift`)** fallback if Day-0 HTP context binaries fail validation. |
 | **`Safer Native DCL—C` (`useLegacyPackaging = true`)** | **Verified Android 17 (API 37)** (`developer.android.com`) | Apps targeting API 37 must mark native `.so` libraries loaded via `System.load()` as read-only, or the linker throws `UnsatisfiedLinkError`. | Enforce `useLegacyPackaging = true` (or verified read-only APK/JNI extraction) for `SQLCipher`, `sherpa-onnx`, `LiteRT QNN`, and C++20 WSOLA/DSP shared libraries with SHA-256 startup self-check. |
@@ -54,7 +54,7 @@ To prevent brittle engineering assumptions, NEUROSYNC strictly separates verifie
 
 ## 3. Module 5 Physical Sensor-Topology Split (`Mode 5A` vs. `Mode 5B`)
 
-A single phone cannot simultaneously sit propped 1.5–2 m away filming full-body posture *and* stay strapped to the patient's trunk/pocket measuring linear acceleration. NEUROSYNC therefore enforces an explicit, mutually exclusive physical sensor-topology contract:
+A single phone cannot simultaneously sit propped 1.5–2 m away filming full-body posture *and* stay strapped to the patient's trunk/pocket measuring linear acceleration. PAEORA therefore enforces an explicit, mutually exclusive physical sensor-topology contract:
 
 | Topology Parameter | **Mode 5A: Stationary Propped-Camera Wall-Adjacent Balance** | **Mode 5B: Body-Worn Pocket / Waist / Sternum IMU Gait & FOG** |
 |---|---|---|
@@ -67,7 +67,7 @@ A single phone cannot simultaneously sit propped 1.5–2 m away filming full-bod
 
 ## 4. Deterministic-Gate Dominance Invariant Over `Gemma-4-E2B-it`
 
-In safety-critical physiotherapy adjuncts, probabilistic language models must **never** arbitrate physical fall risk or clinical status. NEUROSYNC enforces the **Deterministic-Gate Dominance Invariant**:
+In safety-critical physiotherapy adjuncts, probabilistic language models must **never** arbitrate physical fall risk or clinical status. PAEORA enforces the **Deterministic-Gate Dominance Invariant**:
 
 1. **Upstream Physical Locking:** Before `Gemma-4-E2B-it` is ever invoked in Module 2, deterministic gates evaluate sequentially:
    - **Photometric Gate:** `Sensor.TYPE_LIGHT >= 50 lux` and Laplacian variance $\text{Var}(\nabla^2 I) \ge \tau_{\text{blur}}$ with specular glare ratio below threshold.
@@ -121,7 +121,7 @@ Selecting a quantization format incompatible with the target Snapdragon runtime 
 
 - **`QNN` / `LiteRT QNN Delegate` (`Hexagon NPU`):** Mandatory path for `YOLO26n` (`w8a8`), `Depth-Anything-V2-Small` (`INT8`), and `EmbeddingGemma-300M` (`Q4/Q8`). Note that `YOLO26n` removes the Distribution Focal Loss (DFL) box regression head and NMS post-processing, reducing static `w8a8` quantization loss to near-zero (**`47.8 → 47.7` COCO mAP**, vs `-7.1` on `YOLOv8n` and `-9.1` on `YOLO11n` on SD 8 Elite AI Hub).
 - **`LiteRT-LM` (`Adreno 850 GPU ML Drift` OpenCL/Vulkan):** Optimal path for **`Gemma-4-E2B-it`** (`.litertlm` Int4, `676 MB` GPU peak working set vs `1,733 MB` CPU peak on Galaxy S26 Ultra). Keeps `Gemma-4-E2B-it` decoupled from Day-0 `SM8975` HTP context-binary version drift while preserving `0.3s` TTFT and `52.1 tok/s`.
-- **`llama.cpp` `GGML_HEXAGON` Warning:** `GGML_HEXAGON` HVX/HMX kernels accept uniform blocks (`Q4_0`, `IQ4_NL`, `MXFP4`, `Q8_0`) ONLY; heterogeneous **`Q4_K_M` GGUFs silently fall back to ARM64 CPU**. NEUROSYNC avoids `Q4_K_M` on NPU paths entirely by standardizing on `LiteRT-LM` Int4 and `QNN`/`sherpa-onnx`.
+- **`llama.cpp` `GGML_HEXAGON` Warning:** `GGML_HEXAGON` HVX/HMX kernels accept uniform blocks (`Q4_0`, `IQ4_NL`, `MXFP4`, `Q8_0`) ONLY; heterogeneous **`Q4_K_M` GGUFs silently fall back to ARM64 CPU**. PAEORA avoids `Q4_K_M` on NPU paths entirely by standardizing on `LiteRT-LM` Int4 and `QNN`/`sherpa-onnx`.
 - **`sherpa-onnx` (`ONNX Runtime ARM64 XNNPACK`):** Optimal path for `Silero VAD`, `Moonshine-Base` (canonical **`3.23%` LibriSpeech Clean / `8.18%` Other WER** per `arXiv:2410.15608`, outperforming `Whisper-Base.en` at `4.25%` / `10.35%`; HuggingFace also notes a `3.27%` greedy-decoding Clean split), `IndicConformer` (HI/KN/TE/TA; [ai4bharat/indic-conformer-600m-multilingual](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual), `arXiv:2305.15386` / `arXiv:2208.11761`), and `Piper VITS`. Non-autoregressive CTC/VITS execution sustains `RTF ~0.03–0.12` on Oryon CPU without contending with NPU/GPU CV workloads.
 
 ### 5.2 Peer-Reviewed Mobile NPU Systems Justification (2024–2026)
@@ -130,9 +130,9 @@ Selecting a quantization format incompatible with the target Snapdragon runtime 
 2. **`MobileQuant` (`arXiv:2408.13933`):** Quantifies why `W8A8` with activation-outlier smoothing cuts Galaxy S24 HTP 256-token prompt encode latency from `510 ms` (`W8A16`) to `276 ms` and energy from `1,000 mJ` to `490 mJ` (`51%` reduction) while sustaining 30-minute thermal stability.
 3. **`AutoNeural` (`arXiv:2512.02924`):** Demonstrates that convolutional/hybrid vision backbones (`YOLO26n`, MobileNet-style towers) compile cleanly onto Qualcomm Hexagon NPUs (`101.7 ms` vs `1,415.0 ms` ViT, `14×` faster E2E), whereas dynamic-shape ViTs stall on CPU/GPU—justifying keeping `Depth-Anything-V2-Small` at fixed `518×518` static input shapes and `YOLO26n` on HTP.
 4. **`ExecuTorch` (`arXiv:2605.08195`) & Test-Time Compute (`arXiv:2509.23324`, EuroSys 2026):** Confirm `~2,800 tok/s` QNN NPU prefill and `19.0×` mixed-precision GEMM speedups on Snapdragon NPUs via hardware-aware tile quantization.
-5. **`NANOMIND` (`arXiv:2510.05109`, ICLR 2026):** Proves modular brick decomposition + token-aware buffer management (`TABM`) reduces multimodal energy by `42.3%` and GPU memory by `11.2%`—directly informing NEUROSYNC's strict separation of active CV/ASR windows from `Gemma-4-E2B-it` and `EmbeddingGemma-300M`.
+5. **`NANOMIND` (`arXiv:2510.05109`, ICLR 2026):** Proves modular brick decomposition + token-aware buffer management (`TABM`) reduces multimodal energy by `42.3%` and GPU memory by `11.2%`—directly informing PAEORA's strict separation of active CV/ASR windows from `Gemma-4-E2B-it` and `EmbeddingGemma-300M`.
 
-![NEUROSYNC On-Device AI Stack: Footprint vs Latency](../research_proofs/fig4_on_device_model_footprint_latency.png)
+![PAEORA On-Device AI Stack: Footprint vs Latency](../research_proofs/fig4_on_device_model_footprint_latency.png)
 
 ![Published Edge ASR, Vision Model & Finger-Tapping Accuracy Benchmarks](../research_proofs/fig9_asr_multilingual_and_cv_benchmarks.png)
 
@@ -140,17 +140,17 @@ Selecting a quantization format incompatible with the target Snapdragon runtime 
 
 ## 6. Concurrent Memory Residency Budgets & `fig14` Roofline Contract (`12 GB` vs. `16 GB` SKUs)
 
-To prevent Android 17 **`REASON_MEMORY_LIMITER` (`17`)** terminations, NEUROSYNC's memory accounting (`fig14`) strictly enforces three rules:
+To prevent Android 17 **`REASON_MEMORY_LIMITER` (`17`)** terminations, PAEORA's memory accounting (`fig14`) strictly enforces three rules:
 
 1. **System-Wide Physical RAM vs. Per-App Process Ceiling:** Total physical device DRAM (`12 GB` or `16 GB`) houses **System-Wide OS & Service Occupancy** (`Android 17 OS + OriginOS 7 UI + Camera HAL + Audio/DSP services ≈ 2.8–3.5 GB`), leaving `~8.5–9.2 GB` free physical RAM on 12 GB SKUs (`~12.5–13.2 GB` on 16 GB SKUs). Within that space, Android 17's cgroup v2 **`REASON_MEMORY_LIMITER`** enforces a **per-app process ceiling** on **`Anon + Swap` RSS + GPU/NPU VRAM allocations** (conservatively budgeted at **`~4.0–4.5 GB` safe working ceiling on 12 GB SKUs** and **`~6.0–6.5 GB` on 16 GB SKUs** before aggressive zRAM swap/kill risk).
-2. **Zero Double-Counting of File-Backed `mmap` Weights:** `Gemma-4-E2B-it`'s `.litertlm` Int4 weight file (`~2.58 GB` on UFS 4.1 flash) is `mmap`-backed as **reclaimable file-backed page cache**, NOT anonymous heap. Under Android 17's `MemoryLimiter:AnonSwap` accounting, NEUROSYNC counts **only the measured active working set** (**`676 MB` GPU peak** or **`1,733 MB` CPU peak** on Galaxy S26 Ultra `[Technical Benchmark]`) toward the per-app `Anon + VRAM` budget, while tracking the `~2.58 GB` mapped file footprint separately against system-wide page-cache pressure.
+2. **Zero Double-Counting of File-Backed `mmap` Weights:** `Gemma-4-E2B-it`'s `.litertlm` Int4 weight file (`~2.58 GB` on UFS 4.1 flash) is `mmap`-backed as **reclaimable file-backed page cache**, NOT anonymous heap. Under Android 17's `MemoryLimiter:AnonSwap` accounting, PAEORA counts **only the measured active working set** (**`676 MB` GPU peak** or **`1,733 MB` CPU peak** on Galaxy S26 Ultra `[Technical Benchmark]`) toward the per-app `Anon + VRAM` budget, while tracking the `~2.58 GB` mapped file footprint separately against system-wide page-cache pressure.
 3. **Mutual-Exclusion Residency Rules:**
    - **Never load `Gemma-4-E2B-it` simultaneously with 4 regional `IndicConformer` packs.** Only **1 active speech language** (`Moonshine-Base` `<200 MB` RSS *or* 1 `IndicConformer` language `~250–350 MB` RSS) resides in RAM at once.
    - **`EmbeddingGemma-300M`** (`206–272 MB` RSS for 256–1024 tokens) runs strictly **on-demand** during post-session RAG indexing/clinical summary retrieval, never concurrently with live `CameraX` CV pipelines.
 
 ### Canonical 3-Mode Active Residency Envelope (Process `Anon + VRAM` Working Set)
 
-To align 1:1 with `fig14` Panel B and [10 — Mathematical & Statistical Proofs](./10_mathematical_and_statistical_proofs.md) (Theorem 6.4), NEUROSYNC evaluates per-app `REASON_MEMORY_LIMITER` (`Anon + Swap` + VRAM) budgets against `M_sys = 3.10 GB` nominal OS/OriginOS 7 occupancy (`2.8–3.5 GB` range) across three canonical concurrency envelopes:
+To align 1:1 with `fig14` Panel B and [10 — Mathematical & Statistical Proofs](./10_mathematical_and_statistical_proofs.md) (Theorem 6.4), PAEORA evaluates per-app `REASON_MEMORY_LIMITER` (`Anon + Swap` + VRAM) budgets against `M_sys = 3.10 GB` nominal OS/OriginOS 7 occupancy (`2.8–3.5 GB` range) across three canonical concurrency envelopes:
 
 | Component | Disk / File Footprint | Mode A: Mod 4/5A Seated CV + 1-Lang ASR | Mode B: Mod 2 Typical Upper-Bound Envelope (NPU Scan -> GPU VLM + On-Demand RAG) | Mode C: Mod 2 Worst-Case Fallback (CPU VLM + 640 MB Depth + 1024-tok RAG) |
 |---|---|---|---|---|

@@ -18,9 +18,9 @@
 
 ### 1.2 Omitted & TEE-Restricted Hardware Mitigations
 
-A critical design principle of NEUROSYNC is avoiding dependency on omitted or OS-sandboxed sensors:
+A critical design principle of PAEORA is avoiding dependency on omitted or OS-sandboxed sensors:
 
-| Hardware Capability | iQOO 16 Status | Clinical / System Impact | NEUROSYNC Mitigation Architecture |
+| Hardware Capability | iQOO 16 Status | Clinical / System Impact | PAEORA Mitigation Architecture |
 |---|---|---|---|
 | **Barometer (`Sensor.TYPE_PRESSURE`)** | **Explicitly Omitted** (`iqoo.com/my`) | Prevents barometric stair-flight elevation detection and vertical fall-height deltas. | Use **IMU sagittal pitch + step cadence** for indoor stair/ramp transitions; query `SensorManager.getDefaultSensor(Sensor.TYPE_PRESSURE) != null` dynamically so barometric fusion activates strictly as an optional enhancement on other Android 17 handsets. |
 | **Ultra-Wideband (UWB / `UwbManager`)** | **Explicitly Omitted** (`iqoo.com/my`) | Prevents UWB anchor ranging for indoor room-to-room rehab localization. | Use **optional BLE 6.0 Channel Sounding / Wi-Fi RTT** via Android's unified `RangingManager` (`BleCsRangingCapabilities`), verified dynamically at runtime with **IMU Pedestrian Dead Reckoning (PDR)** fallback. |
@@ -32,9 +32,9 @@ A critical design principle of NEUROSYNC is avoiding dependency on omitted or OS
 
 ## 2. Complete 11-Subsystem iQOO 16 Sensor Maximization Map
 
-NEUROSYNC maps all **11 accessible `iQOO 16` hardware subsystems** across Modules 1–6 and optional biosensing/vault workflows (synchronized 1:1 with `fig3` below):
+PAEORA maps all **11 accessible `iQOO 16` hardware subsystems** across Modules 1–6 and optional biosensing/vault workflows (synchronized 1:1 with `fig3` below):
 
-| # | Hardware / Sensor Subsystem | Android 17 (API 37) API & Permissions | Role Across NEUROSYNC's 6 Modules & Optionals | Constraints & Engineering Mitigations |
+| # | Hardware / Sensor Subsystem | Android 17 (API 37) API & Permissions | Role Across PAEORA's 6 Modules & Optionals | Constraints & Engineering Mitigations |
 |---|---|---|---|---|
 | **1** | **Rear / Front Camera (50 MP `ID 0` / 32 MP `ID 1`)** | `CameraX` (`ImageAnalysis`, `AHardwareBuffer` ring); `CAMERA`, `FOREGROUND_SERVICE_CAMERA` | **Mod 2:** Floor clutter, affine depth & wall/table support gate.<br>**Mod 4:** Fixed-FPS seated finger-tapping (`MediaPipe Hands`).<br>**Mod 5 (Mode 5A):** Stationary propped-camera wall-adjacent trunk sway & wall-reach abort (`MediaPipe Pose`).<br>**Optional:** Rear-lens `ID 0` + LED flash fingertip **Contact PPG**. | OriginOS 7 HAL locks aux lenses/8K RAW; bind strictly to `ID 0` / `ID 1` at fixed `30/60 fps`. Zero raw frames written to flash (volatile RAM only). |
 | **2** | **6-Axis IMU (`200–500 Hz`)** | `SensorManager` (`TYPE_ACCELEROMETER`, `TYPE_GYROSCOPE_UNCALIBRATED`, `TYPE_GAME_ROTATION_VECTOR`, `TYPE_STEP_DETECTOR`); `HIGH_SAMPLING_RATE_SENSORS`, `ACTIVITY_RECOGNITION` | **Mod 1:** 200 Hz step-cadence phase lock for WSOLA RAS.<br>**Mod 2/3:** Stationary device/tilt check & tremor cross-check.<br>**Mod 4 (Opt):** Wrist-rest tremor reference.<br>**Mod 5 (Mode 5B):** Body-worn pocket/waist/sternum `200–500 Hz` Moore Freeze Index (`3–8 Hz / 0.5–3 Hz`) & `CC-PSI` sway (`>45°/s` >250 ms); **Mode 5A:** Stationary bump integrity check. | Sampling `>200 Hz` throws `SecurityException` without `HIGH_SAMPLING_RATE_SENSORS`. Use hardware FIFO batching (`maxReportLatencyUs`) + Qualcomm Sensing Hub. Omitted Barometer mitigated via IMU pitch + step cadence. |
@@ -54,9 +54,9 @@ NEUROSYNC maps all **11 accessible `iQOO 16` hardware subsystems** across Module
 
 ## 3. Six-Layer Technical Architecture & On-Device AI Stack
 
-NEUROSYNC separates deterministic real-time signal processing from neural inference and safety gating across six strictly isolated layers (`fig10`).
+PAEORA separates deterministic real-time signal processing from neural inference and safety gating across six strictly isolated layers (`fig10`).
 
-![NEUROSYNC 6-Layer On-Device Architecture](../research_proofs/fig10_six_module_system_architecture.png)
+![PAEORA 6-Layer On-Device Architecture](../research_proofs/fig10_six_module_system_architecture.png)
 
 ### Layer 1: Hardware & Android 17 Sensor HAL
 Ingests synchronized streams normalized to monotonic `SystemClock.elapsedRealtimeNanos()` across `CameraX` (`ID 0/1`, fixed 30/60 fps `AHardwareBuffer`), `SensorManager` (`200–500 Hz` IMU via Sensing Hub FIFO batching), `MotionEvent` (`165 Hz` touch + historical batch), `AAudio` (`48 kHz` audio playback / `16–48 kHz` capture), `VibratorManager` (`X+Z` primitives), `TYPE_LIGHT`, `TYPE_PROXIMITY`, `NavIC` GNSS, `Health Connect`, and `ConsumerIrManager`.
@@ -75,7 +75,7 @@ All primary clinical-proxy biomarkers are computed deterministically without gen
 
 Every model runs 100% offline with strict delegate pinning to avoid silent CPU fallback (`fig4`, `fig9`):
 
-| Model & Source | Precision & Weight Footprint | Runtime & Target Silicon | Measured Reference Benchmark `[Technical Benchmark]` | `iQOO 16` (`SM8975`) Projection `[Engineering Estimate]` | NEUROSYNC Role & Residency Policy |
+| Model & Source | Precision & Weight Footprint | Runtime & Target Silicon | Measured Reference Benchmark `[Technical Benchmark]` | `iQOO 16` (`SM8975`) Projection `[Engineering Estimate]` | PAEORA Role & Residency Policy |
 |---|---|---|---|---|---|
 | **`YOLO26n`** ([Qualcomm AI Hub](https://aihub.qualcomm.com/models/yolo26_det)) | INT8 (`w8a8`), **2.4M** params, `5.5 GFLOPs`, `~2.5–3.0 MB` (`~30–45 MB` peak RAM) | `QNN` / `LiteRT QNN` -> **Hexagon NPU** | SD 8 Elite NPU: **1.88 ms** (NMS-free & DFL-free, COCO mAP `47.8 → 47.7` quant drop); CPU `38.9 ms`; T4 `1.7 ms` | **~1.2–1.5 ms** (NPU) | Mod 2 floor clutter/obstacle & wall/table support detection. |
 | **`Depth-Anything-V2-Small`** ([AI Hub](https://aihub.qualcomm.com/models/depth_anything_v2) / [HF](https://huggingface.co/depth-anything/Depth-Anything-V2-Small) / `arXiv:2406.09414`) | INT8 (`w8a8`), **24.8M** params, `~28 MB` (`1–640 MB` graph-dependent peak) | `QNN` / `LiteRT QNN` -> **Hexagon NPU** | SD 8 Elite NPU (`518×518`): **13.1–96.8 ms** (TFLite/ONNX) | **~9–35 ms** (NPU) | Mod 2 **ordinal** clearance tiering (affine relative depth; never metric meters). |
@@ -87,7 +87,7 @@ Every model runs 100% offline with strict delegate pinning to avoid silent CPU f
 | **`IndicConformer`** ([HF](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual) / `arXiv:2305.15386`) | INT8 NeMo-CTC ONNX, **`~130–190 MB`/lang** (`~250–350 MB` RSS) | `sherpa-onnx` -> **Oryon CPU** | Sub-real-time `RTF < 0.1` on ARMv8 multi-core; SOTA across 22 Indian languages | **RTF ~0.03–0.06** | Offline HI/KN/TE/TA voice commands. **Strict 1-active-language-in-RAM paging** (evict prior lang before loading next). |
 | **`Piper VITS`** ([HF](https://huggingface.co/rhasspy/piper-voices)) | INT8 ONNX, **10–30M** params, **`~30–60 MB`/voice** (`~80–140 MB` RSS) | `sherpa-onnx` -> **Oryon CPU** | Community ARM64 ORT `RTF ~0.15–0.35` | **RTF ~0.05–0.12** (`<50 ms` first audio) | Offline calm voice cueing, safety auto-abort alerts, and 5-language readback. |
 
-![NEUROSYNC On-Device AI Stack: Footprint vs Latency](../research_proofs/fig4_on_device_model_footprint_latency.png)
+![PAEORA On-Device AI Stack: Footprint vs Latency](../research_proofs/fig4_on_device_model_footprint_latency.png)
 
 ![Published Edge ASR, Vision Model & Finger-Tapping Accuracy Benchmarks](../research_proofs/fig9_asr_multilingual_and_cv_benchmarks.png)
 

@@ -30,7 +30,7 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 
 ### 1. Clinical & Digital Effect Sizes ([`fig1_clinical_effect_sizes_forest.png`](./fig1_clinical_effect_sizes_forest.png))
 
-![Published Clinical Effect Sizes Across NEUROSYNC Modules](./fig1_clinical_effect_sizes_forest.png)
+![Published Clinical Effect Sizes Across PAEORA Modules](./fig1_clinical_effect_sizes_forest.png)
 
 - **Source Data Plotted:**
   - **Module 1 (Music RAS):** `Porciuncula et al. (2025, PMID: 40301366, N=41 RCT)` — autonomous digital music-RAS improved moderate-intensity walking (`+23.38 ± 8.84` vs. `+6.91 ± 18 min`, `p = 0.001, Cohen's d = 1.20`).
@@ -46,7 +46,7 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 - **Source Data Plotted:**
   - **Module 3 (Touchscreen & Handwriting):** `Asci et al. (2025, PMID: 40622366, N=82)` CNN (`91.0%` PD vs. HC, `77.0%` Early vs. Mid-Adv); `Zhu et al. (2025, PMID: 40658696, n=58)` 60 Hz smartphone bare-finger spiral+wave `1D-CNN+BiGRU` (`91.2%` accuracy).
   - **Module 5 (FOG IMU):** `Capecci et al. (2016, PMID: 27567449)` Enhanced Cadence (`87.6%` sensitivity, `95.0%` specificity).
-  - **Module 4 Rigidity Critique:** `Zhu et al. (2023, PMID: 37341660, n=135)` contactless ML rigidity achieved only moderate indirect correlation (`ICC = 0.70` Neck, `0.66` UE), motivating NEUROSYNC's pivot to active bradykinesia.
+  - **Module 4 Rigidity Critique:** `Zhu et al. (2023, PMID: 37341660, n=135)` contactless ML rigidity achieved only moderate indirect correlation (`ICC = 0.70` Neck, `0.66` UE), motivating PAEORA's pivot to active bradykinesia.
   - **Optional Rear-Cam Contact PPG:** `Yan et al. (2017, PMID: 28288955, n=40)` resting HR correlation `r = 0.997` (`99.7` scaled `×100`) vs. 12-lead ECG.
   - **Cross-Condition Cohorts:** `Sun et al. (2024, PMID: 40039724, n=19)` stroke gait vs. Vicon (`R² = 0.99`); `Calvo & Ferrara (2021, PMID: 34809610, n=59)` orthostatic tremor specificity (`100.0%`).
 - **Defect Fixes Applied:** Moved legend cleanly below the plot axes so it never overlaps the `100.0` (`Calvo 2021`) bar label, and added primary PMID/DOI source footer.
@@ -60,7 +60,7 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 
 ### 4. On-Device AI Model Footprint vs. Latency ([`fig4_on_device_model_footprint_latency.png`](./fig4_on_device_model_footprint_latency.png))
 
-![NEUROSYNC On-Device AI Stack: Footprint vs Latency](./fig4_on_device_model_footprint_latency.png)
+![PAEORA On-Device AI Stack: Footprint vs Latency](./fig4_on_device_model_footprint_latency.png)
 
 - Log-log chart contrasting **Measured Reference Benchmarks** (`EmbeddingGemma-300M` Android NPU `7.8 ms`; `Gemma-4-E2B-it` Galaxy S26 Ultra GPU `0.3s` TTFT / `52.1 tok/s`) against **`iQOO 16` (`SM8975`) `[Engineering Estimate]`** (`YOLO26n`, `MediaPipe Hands/Pose`, `Depth-Anything-V2-Small`, `Moonshine-Base`, `IndicConformer`, `Piper VITS`), explaining 1-active-language RAM paging.
 - **Defect Fixes Applied:** Separated `Moonshine-Base (CPU ONNX)` and `IndicConformer/lang (CPU, 1s)` annotation boxes, replaced stale external legend text with `iQOO 16 (SM8975) [Engineering Estimate]`, and added model-card source footer.
@@ -71,7 +71,7 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 
 ### 5. RAS Gait & LSVT Voice Clinical Evidence ([`fig5_gait_ras_meta_analysis.png`](./fig5_gait_ras_meta_analysis.png))
 
-![NEUROSYNC Module 1 & 4: Published RAS Gait & LSVT Voice Clinical Evidence](./fig5_gait_ras_meta_analysis.png)
+![PAEORA Module 1 & 4: Published RAS Gait & LSVT Voice Clinical Evidence](./fig5_gait_ras_meta_analysis.png)
 
 - **Panel A:** `Ghai et al. (2018, PMID: 29323122)` gait velocity (`g = 0.43`), cadence (`g = 0.46`), stride length (`g = 0.60`); `Porciuncula et al. (2025, PMID: 40301366)` 6-wk RAS (`d = 1.20`) & follow-on (`d = 0.82`); `Ramig et al. (2018, PMID: 30264896)` LSVT LOUD (`d ≈ 1.00`).
 - **Panel B:** `BeatWalk (Cochen De Cock et al., 2021, PMID: 33981279)` 6MWT (`+3.9%`), velocity (`+3.1%`), cadence (`+2.6%`), and falls (`-19.8%` relative reduction `11.1% → 8.9%`); `Listenmee (López et al., 2014, PMID: 25215623)` stride (`+44.5%`), speed (`+38.1%`), cadence (`+28.1%`).
@@ -86,14 +86,14 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 
 ### 7. Deterministic DSP & Kinematic Pipelines ([`fig7_dsp_signal_processing_pipelines.png`](./fig7_dsp_signal_processing_pipelines.png))
 
-![NEUROSYNC Deterministic DSP & Kinematic Pipelines](./fig7_dsp_signal_processing_pipelines.png)
+![PAEORA Deterministic DSP & Kinematic Pipelines](./fig7_dsp_signal_processing_pipelines.png)
 
 - End-to-end deterministic signal-processing block diagram across Modules 1, 3, 4, 5 (Mode 5A vs. Mode 5B), and Optional Rear-Camera Contact PPG ([`docs/06`](../docs/06_technical_dsp_and_algorithm_specifications.md)).
 - **Defect Fixes Applied:** Added complete primary DSP/biomechanics source footer (`Verhelst 1993`, `Teulings 1997`, `de Cheveigné 2002`, `Moore 2008`, `Yan 2017`).
 
 ### 8. Support-Gated Safety & Android 17 Thermal Governance ([`fig8_safety_support_gate_decision_tree.png`](./fig8_safety_support_gate_decision_tree.png))
 
-![NEUROSYNC Safety Architecture: Support-Gated Rehab & Android 17 Thermal Governance](./fig8_safety_support_gate_decision_tree.png)
+![PAEORA Safety Architecture: Support-Gated Rehab & Android 17 Thermal Governance](./fig8_safety_support_gate_decision_tree.png)
 
 - **Panel A:** Sequential `TYPE_LIGHT ≥ 50 lux` + blur gate $\rightarrow$ `YOLO26n` floor-hazard scan $\rightarrow$ `Depth-Anything-V2-Small` ordinal clearance + wall/table support gate $\rightarrow$ Mode 5A/5B auto-abort (`>12°` / `>45°/s` / wall-reach) with automatic seated fallback.
 - **Panel B:** `ThermalMemoryGovernor` 3-tier throttling on `PowerManager.getThermalHeadroom(10)` (`<0.85`, `0.85–0.95`, `≥0.95`).
@@ -110,7 +110,7 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 
 ### 10. Six-Layer End-to-End On-Device System Architecture ([`fig10_six_module_system_architecture.png`](./fig10_six_module_system_architecture.png))
 
-![NEUROSYNC 6-Layer On-Device Architecture](./fig10_six_module_system_architecture.png)
+![PAEORA 6-Layer On-Device Architecture](./fig10_six_module_system_architecture.png)
 
 - Full 6-layer vertical stack on `iQOO 16` (`SM8975` / Android 17 API 37) from Hardware HAL through `SQLCipher` StrongBox Vault and PD-Accessible UX.
 - **Defect Fixes Applied:** Added complete platform provenance footer (`qualcomm.com`, `developer.android.com`, `iqoo.com/my`, `LiteRT`, `QNN`, `sherpa-onnx`, `SQLCipher 4.6.1`).
@@ -123,7 +123,7 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 
 ![Cross-Condition Clinical Applicability & Biomarker Heatmap](./fig11_cross_condition_biomarker_heatmap.png)
 
-- Synchronized 1:1 with [`08 — Cross-Condition Clinical Compendium`](../docs/08_cross_condition_clinical_compendium.md): **5 Neurological Conditions × 6 NEUROSYNC Modules** across 5 ordinal tiers (`Primary / Established`, `Validated Extension`, `Seated-Only / Guarded`, `Adjunct / Non-Motor`, and `Not Indicated / Contraindicated Standing`).
+- Synchronized 1:1 with [`08 — Cross-Condition Clinical Compendium`](../docs/08_cross_condition_clinical_compendium.md): **5 Neurological Conditions × 6 PAEORA Modules** across 5 ordinal tiers (`Primary / Established`, `Validated Extension`, `Seated-Only / Guarded`, `Adjunct / Non-Motor`, and `Not Indicated / Contraindicated Standing`).
 
 ### 12. Proof Set 3: 165 Hz vs. 60 Hz Nyquist Aliasing & Welch Tremor PSD ([`fig12_nyquist_sampling_and_tremor_psd_proof.png`](./fig12_nyquist_sampling_and_tremor_psd_proof.png))
 
@@ -160,7 +160,7 @@ uv run --with numpy --with matplotlib --with scipy python -B verify_proofs.py
 
 ### 16. Evidence Pyramid & Reconciled Literature Coverage ([`fig16_evidence_pyramid_and_literature_coverage.png`](./fig16_evidence_pyramid_and_literature_coverage.png))
 
-![NEUROSYNC Evidence Pyramid & Reconciled Literature Coverage](./fig16_evidence_pyramid_and_literature_coverage.png)
+![PAEORA Evidence Pyramid & Reconciled Literature Coverage](./fig16_evidence_pyramid_and_literature_coverage.png)
 
 - **Programmatically Parsed Source Data (Zero Hardcoded Counts):** Generated at runtime by parsing all unique entries (`N = 105`) from [`07 — Comprehensive Reconciled Literature Bibliography`](../docs/07_comprehensive_literature_bibliography.md):
   - **Panel A (Epistemic Evidence Pyramid):** `Established Clinical Evidence` (`n = 44, 41.9%`), `Preliminary Research` (`n = 33, 31.4%`), `Technical Benchmark` (`n = 25, 23.8%`), `Regulatory Framework` (`n = 3, 2.9%`).
